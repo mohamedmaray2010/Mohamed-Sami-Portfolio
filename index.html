@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>(function(){var t;try{t=localStorage.getItem("ms-theme")}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})();</script>
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="alternate" hreflang="ar" href="ar/index.html">
 <title>Mohamed Sami – Engineering &amp; Digital Innovation Portfolio</title>
 <meta name="description" content="Senior Planning &amp; Project Controls Engineer. Primavera P6 programmes and the AI-built systems that control them.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='7' width='18' height='5' rx='2' fill='%233B82F6'/%3E%3Crect x='9' y='15' width='20' height='5' rx='2' fill='%2322C55E'/%3E%3Crect x='6' y='23' width='12' height='5' rx='2' fill='%23F59E0B'/%3E%3C/svg%3E">
@@ -37,14 +41,14 @@ header.top{position:fixed;inset:0 0 auto 0;z-index:30;transition:background .25s
 header.top.solid{background:rgba(244,247,252,.9);backdrop-filter:saturate(1.4) blur(12px);border-color:var(--line)}
 .top .wrap{display:flex;align-items:center;gap:22px;height:64px}
 .brand{font-weight:800;font-stretch:118%;text-decoration:none;color:#fff;display:flex;align-items:center;gap:10px}
-header.solid .brand{color:var(--ink)}
+header:is(.solid,.menu-open) .brand{color:var(--ink)}
 nav.main{margin-left:auto;display:flex;gap:4px}
 nav.main a{color:#B9C8E0;text-decoration:none;font-weight:600;padding:7px 12px;border-radius:999px;transition:background .2s,color .2s}
 nav.main a:hover{color:#fff}
-header.solid nav.main a{color:var(--ink-2)}
-header.solid nav.main a:hover{color:var(--ink)}
+header:is(.solid,.menu-open) nav.main a{color:var(--ink-2)}
+header:is(.solid,.menu-open) nav.main a:hover{color:var(--ink)}
 nav.main a.active{background:rgba(255,255,255,.12);color:#fff}
-header.solid nav.main a.active{background:var(--ink);color:#fff}
+header:is(.solid,.menu-open) nav.main a.active{background:var(--ink);color:#fff}
 .progress{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--green),var(--amber),var(--coral))}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;font:inherit;font-weight:700;text-decoration:none;border:2px solid currentColor;color:var(--ink);background:transparent;cursor:pointer;transition:transform .15s,background .2s,color .2s,border-color .2s}
 .btn:hover{transform:translateY(-1px)}
@@ -52,10 +56,7 @@ header.solid nav.main a.active{background:var(--ink);color:#fff}
 .btn.glow{background:var(--amber);border-color:var(--amber);color:var(--night)}
 .btn.ghost-l{color:#fff}
 .top .btn{padding:8px 16px;color:#fff}
-header.solid .top-cta{background:var(--ink);border-color:var(--ink);color:#fff}
-@media (max-width:900px){nav.main{display:none}.top .btn{margin-left:auto}}
-@media (min-width:1260px){nav.main a{white-space:nowrap}}
-@media (max-width:1259px){nav.main a[href="#certificates"]{display:none}}
+header:is(.solid,.menu-open) .top-cta{background:var(--ink);border-color:var(--ink);color:#fff}
 .brand,.top .btn{white-space:nowrap}
 @media (max-width:420px){.top .wrap{gap:12px}.brand{gap:8px;font-size:.95rem}.top .btn{padding:7px 12px;font-size:.88rem}}
 
@@ -350,6 +351,206 @@ dialog.vid video{width:100%;border-radius:12px}
   radial-gradient(620px 300px at 100% 0,rgba(61,107,255,.55) 0,transparent 60%),
   radial-gradient(480px 300px at 0 100%,rgba(124,92,255,.32) 0,transparent 65%),
   linear-gradient(160deg,#070F24,#0D1A38);box-shadow:0 30px 70px -30px rgba(7,15,36,.6)}
+
+/* ===== Dec 2026 upgrades: header tools, mobile menu, critical path, numbers strip, project map, before/after, dark mode, Arabic ===== */
+@font-face{font-family:"Cairo";src:url("assets/fonts/cairo-arabic.woff2") format("woff2");font-weight:200 1000;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+:root{color-scheme:light;--dot:#C9D3E3;--inv-ink:#fff}
+nav.main a{white-space:nowrap}
+
+/* header tools: language + theme */
+.hdr-tools{display:flex;align-items:center;gap:6px}
+.tool{font:inherit;font-size:.9rem;font-weight:700;color:#B9C8E0;background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:999px;height:36px;min-width:36px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;cursor:pointer;transition:color .2s,border-color .2s,background .2s;white-space:nowrap}
+.tool:hover{color:#fff;border-color:rgba(255,255,255,.45)}
+header:is(.solid,.menu-open) .tool{color:var(--ink-2);border-color:var(--line)}
+header:is(.solid,.menu-open) .tool:hover{color:var(--ink);border-color:var(--ink-2)}
+.tool svg{width:18px;height:18px;flex:none}
+.tool .i-sun{display:none}
+[data-theme="dark"] .tool .i-sun{display:block}
+[data-theme="dark"] .tool .i-moon{display:none}
+.tool.lang{font-family:"Cairo","Archivo",system-ui,sans-serif;padding:0 13px}
+[lang="ar"] .tool.lang{font-family:"Archivo",system-ui,sans-serif}
+
+/* mobile menu */
+.menu-btn{display:none;width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.24);background:transparent;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0;flex:none}
+.menu-btn span{display:block;width:18px;height:2px;border-radius:2px;background:#fff;transition:transform .25s,opacity .2s}
+header:is(.solid,.menu-open) .menu-btn{border-color:var(--line)}
+header:is(.solid,.menu-open) .menu-btn span{background:var(--ink)}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+header.top.menu-open{background:var(--surface);border-color:var(--line)}
+.mnav{position:absolute;left:0;right:0;top:100%;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 24px 50px -20px rgba(7,15,36,.45);padding:6px clamp(18px,4vw,40px) 20px;max-height:calc(100vh - 64px);overflow:auto}
+.mnav[hidden]{display:none}
+.mnav .mlink{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 2px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:1.05rem}
+.mnav .mlink small{color:var(--ink-2);font-weight:600;font-size:.78rem}
+.mnav .mlink.active{color:var(--blue)}
+.mtools{display:flex;gap:10px;margin-top:16px}
+.mtools .tool{flex:1;height:46px;color:var(--ink);border-color:var(--line);font-size:1rem}
+.mnav .btn.mcv{width:100%;justify-content:center;margin-top:10px;background:var(--ink);border-color:var(--ink);color:var(--inv-ink)}
+.top .wrap{max-width:1312px;gap:14px}
+nav.main{gap:0}
+nav.main a{padding:7px 10px}
+@media (max-width:1199px){nav.main,.hdr-tools{display:none}.menu-btn{display:inline-flex}.top .top-cta{margin-left:auto}}
+@media (min-width:1200px) and (max-width:1319px){nav.main a[href="#certificates"]{display:none}}
+@media (max-width:420px){.top .wrap{gap:10px}.top .top-cta{padding:7px 12px;font-size:.86rem}}
+@media (max-width:360px){.top .top-cta{display:none}.menu-btn{margin-left:auto}}
+
+/* career critical path (replaces the hero schedule) */
+.cpath{margin-top:52px;background:rgba(10,20,46,.66);backdrop-filter:blur(6px);border:1px solid rgba(124,92,255,.22);border-radius:var(--r-lg);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.cp-head{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 20px;border-bottom:1px solid var(--night-line);flex-wrap:wrap}
+.cp-head strong{font-stretch:114%;font-size:var(--s1)}
+.cp-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:var(--s-1);color:#B9C8E0;align-items:center}
+.cp-legend span{display:inline-flex;align-items:center;gap:8px}
+.cp-legend i{display:inline-block;width:22px;border-top:3px solid var(--coral)}
+.cp-legend i.dash{border-top:2px dashed #7F95BD}
+.cp-legend i.ms{width:10px;height:10px;border:2px dashed var(--amber);transform:rotate(45deg)}
+.cp-replay{font:inherit;font-size:var(--s-1);font-weight:700;color:#C7D4EA;background:transparent;border:1px solid var(--night-line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.cp-replay:hover{color:#fff;border-color:rgba(255,255,255,.35)}
+.cp-scroll{overflow-x:auto;scrollbar-width:thin}
+.cp-svg{display:block;width:100%;min-width:900px;height:auto}
+.cp-node{cursor:pointer}
+.cp-node rect,.cp-node polygon{transition:fill .4s,stroke .4s}
+.cp-node text{transition:fill .4s}
+.cp-node:focus{outline:none}
+.cp-node:focus-visible rect,.cp-node:focus-visible polygon{stroke:var(--amber);stroke-width:2.5}
+.cp-edge{transition:stroke .4s,stroke-dashoffset .5s ease}
+.cp-hint{display:none;font-size:.78rem;color:#8EA3C4;padding:0 20px 12px}
+@media (max-width:940px){.cp-hint{display:block}}
+
+/* numbers strip */
+.impact{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.imp{display:block;text-decoration:none;color:#fff;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.11);border-radius:var(--r-md);padding:18px 18px 14px;position:relative;transition:background .2s,border-color .2s,transform .2s}
+.imp::before{content:"";position:absolute;left:18px;top:0;width:34px;height:3px;border-radius:0 0 3px 3px;background:var(--c)}
+.imp:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.26);transform:translateY(-2px)}
+.imp b{display:block;font-size:var(--s2);font-stretch:116%;font-weight:840;color:#fff;line-height:1.1}
+.imp span{display:block;color:#B9C8E0;font-size:var(--s-1);margin-top:6px;line-height:1.45}
+.imp em{display:inline-block;margin-top:10px;font-style:normal;font-size:.76rem;font-weight:700;color:var(--c)}
+@media (max-width:900px){.impact{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.impact{gap:10px}.imp{padding:14px 12px 12px}.imp::before{left:12px}.imp em{display:none}}
+
+/* project map */
+.pmap{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;margin-bottom:26px;box-shadow:0 1px 2px rgba(15,34,64,.04),0 12px 32px -16px rgba(15,34,64,.16)}
+.pmap-map{padding:18px 18px 8px;border-right:1px solid var(--line);min-width:0}
+.pmap-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.pmap-bar b{font-stretch:112%}
+.pmap-chips{display:flex;gap:6px;flex-wrap:wrap}
+.pmap-chips button{font:inherit;font-size:var(--s-1);font-weight:700;border:1px solid var(--line);background:transparent;color:var(--ink-2);border-radius:999px;padding:5px 12px;cursor:pointer}
+.pmap-chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--inv-ink)}
+.pmap svg{display:block;width:100%;height:auto;overflow:visible}
+.pm-dots{fill:none;stroke:var(--dot);stroke-width:5.4;stroke-linecap:round}
+.pm-pin{cursor:pointer}
+.pm-pin:focus{outline:none}
+.pm-pin .core{stroke:var(--surface);stroke-width:2.6}
+.pm-pin .ring{fill:none;stroke:var(--ink);stroke-width:2;opacity:0;transition:opacity .2s}
+.pm-pin.on .ring,.pm-pin:focus-visible .ring{opacity:1}
+.pm-pin .halo{transform-box:fill-box;transform-origin:center;animation:pmPulse 2.8s ease-out infinite}
+@keyframes pmPulse{0%{transform:scale(.7);opacity:.5}100%{transform:scale(2.6);opacity:0}}
+.pm-pin text{font-size:12.5px;font-weight:700;fill:var(--ink-2);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+.pm-pin:hover text,.pm-pin.on text{fill:var(--ink)}
+.pm-pin.off{opacity:.14;pointer-events:none}
+.pm-label{font-size:12px;font-weight:700;letter-spacing:.16em;fill:var(--ink-2);opacity:.55}
+.pm-sea{font-size:12.5px;font-style:italic;fill:var(--ink-2);opacity:.55}
+.pmap-panel{padding:22px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.pmap-panel h3{font-size:var(--s1)}
+.pmap-panel .pm-sub{font-size:var(--s-1);color:var(--ink-2);margin:0}
+.pm-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pm-list li{display:grid;grid-template-columns:12px 1fr;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;align-items:start}
+.pm-list i{width:12px;height:12px;border-radius:4px;background:var(--c);margin-top:6px}
+.pm-list b{display:block;font-stretch:110%}
+.pm-list span{display:block;font-size:var(--s-1);color:var(--ink-2)}
+.pm-list a{display:inline-block;margin-top:4px;font-size:var(--s-1);font-weight:700;text-decoration:none}
+.pm-hint{font-size:var(--s-1);color:var(--ink-2);display:flex;gap:8px;align-items:center}
+.pm-hint i{width:10px;height:10px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px var(--blue-50);flex:none}
+@media (max-width:860px){.pmap{grid-template-columns:1fr}.pmap-map{border-right:0;border-bottom:1px solid var(--line)}}
+@media (max-width:600px){.pm-pin text{display:none;font-size:30px;stroke-width:8px}.pm-pin.on text{display:block}.pm-label,.pm-sea{font-size:24px}
+  .pm-pin .core,.pm-pin .ring,.pm-pin .halo{transform-box:fill-box;transform-origin:center}.pm-pin .core{transform:scale(1.7);stroke-width:2.4}.pm-pin .ring{transform:scale(1.6)}}
+.proj{scroll-margin-top:90px}
+.flash{animation:flash 1.8s ease}
+@keyframes flash{0%,100%{box-shadow:0 1px 2px rgba(15,34,64,.04),0 12px 32px -16px rgba(15,34,64,.16)}25%,60%{box-shadow:0 0 0 4px var(--c,var(--blue))}}
+
+/* Turnaround before / after */
+.ba{border-top:1px solid var(--line);padding:clamp(18px,3vw,30px) clamp(22px,3.4vw,40px);background:linear-gradient(180deg,var(--c50),transparent 75%)}
+.ba-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.ba-head b{font-stretch:112%;font-size:var(--s1)}
+.ba-switch{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+.ba-switch button{font:inherit;font-weight:700;border:0;background:transparent;border-radius:999px;padding:7px 16px;cursor:pointer;color:var(--ink-2)}
+.ba-switch button[aria-pressed="true"]{background:var(--ink);color:var(--inv-ink)}
+.ba-steps{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;counter-reset:b}
+.ba-steps[hidden]{display:none}
+.ba-steps li{counter-increment:b;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:var(--s-1);font-weight:600;line-height:1.4;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s}
+.ba-steps li::before{content:counter(b,decimal-leading-zero);display:block;font-weight:800;font-size:.78rem;color:var(--k);margin-bottom:4px}
+.ba-steps.show li{opacity:1;transform:none}
+.ba-steps.show li:nth-child(2){transition-delay:.08s}.ba-steps.show li:nth-child(3){transition-delay:.16s}.ba-steps.show li:nth-child(4){transition-delay:.24s}
+.ba-steps.before{--k:var(--coral)}.ba-steps.after{--k:var(--green)}
+.ba-row{display:grid;grid-template-columns:120px minmax(0,1fr) 150px;gap:14px;align-items:center;margin:8px 0;font-size:var(--s-1);transition:opacity .3s}
+.ba-row.dim{opacity:.45}
+.ba-row span{color:var(--ink-2);font-weight:600}
+.ba-track{height:12px;border-radius:999px;background:var(--line);overflow:hidden}
+.ba-fill{height:100%;width:0;border-radius:999px;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.ba-row b{font-weight:800}
+.ba-cap{font-size:var(--s-1);color:var(--ink-2);margin:12px 0 0}
+.ba-cap[hidden]{display:none}
+@media (max-width:760px){.ba-steps{grid-template-columns:1fr 1fr}.ba-row{grid-template-columns:96px minmax(0,1fr)}.ba-row b{grid-column:2}}
+@media (prefers-reduced-motion:reduce){.ba-steps li{opacity:1;transform:none}}
+
+/* ===== Dark mode ===== */
+[data-theme="dark"]{color-scheme:dark;--paper:#0A1120;--surface:#111A2C;--ink:#E7EDF7;--ink-2:#9DABC3;--line:#24314B;
+  --blue:#6E8EFF;--blue-50:#16244A;--green-50:#0F2A1C;--amber-50:#2D2310;--violet-50:#221C45;--teal-50:#0E2A29;--coral-50:#33161E;--dot:#2C3B5A;--inv-ink:#0A1120}
+[data-theme="dark"] header.top.solid{background:rgba(10,17,32,.86)}
+[data-theme="dark"] header:is(.solid,.menu-open) nav.main a.active,[data-theme="dark"] header:is(.solid,.menu-open) .top-cta{color:#0A1120}
+[data-theme="dark"] .partners{background:var(--surface)}
+[data-theme="dark"] .plogos img{filter:grayscale(1) invert(1) brightness(1.15) contrast(.92);opacity:.7}
+[data-theme="dark"] .plogos img:hover{filter:none;opacity:1}
+[data-theme="dark"] .ai{background:linear-gradient(180deg,var(--paper),#0E1830)}
+[data-theme="dark"] .month .bar{background:#1A2640}
+[data-theme="dark"] .month[aria-selected="true"] .bar{background:#E7EDF7}
+[data-theme="dark"] .metric-switch button[aria-pressed="true"],[data-theme="dark"] .btn.solid{color:#0A1120}
+[data-theme="dark"] .meter .track{background:#1A2640}
+[data-theme="dark"] .earlier th,[data-theme="dark"] .evt-row.head{background:#16203A}
+[data-theme="dark"] .tablist{background:#0E1628}
+[data-theme="dark"] .steps button,[data-theme="dark"] .shot,[data-theme="dark"] .flow-box{background:var(--surface)}
+[data-theme="dark"] .steps button::before{background:#1A2640}
+[data-theme="dark"] .step-view{background:#0E1628}
+[data-theme="dark"] .flow{background:linear-gradient(135deg,#0F2A1C,var(--surface))}
+[data-theme="dark"] .flow-box{border-color:#9DABC3}
+[data-theme="dark"] .cert-shots .shot img{background:#1A2640}
+[data-theme="dark"] .cert-shots .shot em{background:#1A2640}
+[data-theme="dark"] .record b,[data-theme="dark"] .evt-row .imp{color:#FB7185}
+[data-theme="dark"] .tip{background:#E7EDF7;color:#0F2240}
+[data-theme="dark"] .tip span{color:#4A5A74}
+[data-theme="dark"] .lb-btn{color:#0F2240}
+[data-theme="dark"] .proj,[data-theme="dark"] .case,[data-theme="dark"] .ai-detail,[data-theme="dark"] .earlier,[data-theme="dark"] .cap,[data-theme="dark"] .pmap{box-shadow:0 1px 2px rgba(0,0,0,.3),0 14px 34px -18px rgba(0,0,0,.6)}
+[data-theme="dark"] .shot:hover{border-color:var(--c,var(--blue))}
+
+/* ===== Arabic (right-to-left) ===== */
+[dir="rtl"] body{font-family:"Cairo","Archivo",system-ui,sans-serif;line-height:1.75}
+[dir="rtl"] h1,[dir="rtl"] h2,[dir="rtl"] h3,[dir="rtl"] h4{letter-spacing:0;line-height:1.3}
+[dir="rtl"] .hero h1{line-height:1.22;max-width:18ch}
+[dir="rtl"] .progress{left:auto;right:0}
+[dir="rtl"] .skip{left:auto;right:-9999px}
+[dir="rtl"] .skip:focus{right:16px}
+[dir="rtl"] .roles{border-left:0;border-right:2px solid var(--line);margin-left:0;margin-right:6px}
+[dir="rtl"] .role-item{padding:0 30px 32px 0}
+[dir="rtl"] .role-item::before{left:auto;right:-8px}
+[dir="rtl"] .role-item ul,[dir="rtl"] .ai-detail ul,[dir="rtl"] .cols ul,[dir="rtl"] .cols ol,[dir="rtl"] .training{padding-left:0;padding-right:20px}
+[dir="rtl"] .note{border-left:0;border-right:3px solid var(--c);border-radius:8px 0 0 8px}
+[dir="rtl"] .steps button{text-align:right;padding:10px 46px 10px 12px}
+[dir="rtl"] .steps button::before{left:auto;right:12px}
+[dir="rtl"] .earlier th,[dir="rtl"] .earlier td,[dir="rtl"] .shot,[dir="rtl"] .month{text-align:right}
+[dir="rtl"] .earlier caption{text-align:right!important}
+[dir="rtl"] .evt-row b{margin-right:0;margin-left:8px}
+[dir="rtl"] .media .badge{left:auto;right:12px}
+[dir="rtl"] .flow-arrow{transform:scaleX(-1)}
+[dir="rtl"] .imp::before{left:auto;right:18px}
+[dir="rtl"] .pmap-map{border-right:0;border-left:1px solid var(--line)}
+[dir="rtl"] .lb-close{right:auto;left:20px}
+[dir="rtl"] .lb-prev{left:auto;right:16px}
+[dir="rtl"] .lb-next{right:auto;left:16px}
+[dir="rtl"] .top .top-cta{margin-left:0}
+@media (max-width:1199px){[dir="rtl"] .top .top-cta{margin-right:auto}}
+@media (max-width:860px){[dir="rtl"] .pmap-map{border-left:0}}
+@media (max-width:520px){[dir="rtl"] .imp::before{right:12px}}
+[dir="rtl"] .cp-scroll{direction:rtl}
 </style>
 </head>
 <body>
@@ -362,17 +563,36 @@ dialog.vid video{width:100%;border-radius:12px}
       Mohamed Sami
     </a>
     <nav class="main" aria-label="Sections">
-      <a href="#ai-year">2026 with AI</a>
       <a href="#projects">Projects</a>
-      <a href="#work">Case studies</a>
-      <a href="#eot">EOT claims</a>
       <a href="#experience">Experience</a>
       <a href="#certificates">Certificates</a>
+      <a href="#work">Case studies</a>
+      <a href="#eot">EOT claims</a>
+      <a href="#ai-year">2026 with AI</a>
       <a href="#contact">Contact</a>
     </nav>
+    <div class="hdr-tools">
+      <a class="tool lang" href="ar/index.html" hreflang="ar" lang="ar" data-lang-switch aria-label="عرض الموقع بالعربية">عربي</a>
+      <button class="tool theme" type="button" data-theme-toggle data-dark="Switch to dark mode" data-light="Switch to light mode" aria-label="Switch to dark mode"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
+    </div>
     <a class="btn top-cta" href="assets/docs/Mohamed_Sami_Marey_CV.pdf" download>Download CV</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" data-open="Open menu" data-close="Close menu" aria-label="Open menu"><span></span><span></span><span></span></button>
   </div>
   <div class="progress" id="progress"></div>
+  <nav class="mnav" id="mnav" aria-label="Sections, mobile" hidden>
+    <a class="mlink" href="#projects">Projects <small>01</small></a>
+    <a class="mlink" href="#experience">Experience <small>02</small></a>
+    <a class="mlink" href="#certificates">Certificates <small>03</small></a>
+    <a class="mlink" href="#work">Case studies <small>04</small></a>
+    <a class="mlink" href="#eot">EOT claims <small>05</small></a>
+    <a class="mlink" href="#ai-year">2026 with AI <small>06</small></a>
+    <a class="mlink" href="#contact">Contact <small>07</small></a>
+    <div class="mtools">
+      <a class="tool lang" href="ar/index.html" hreflang="ar" lang="ar" data-lang-switch aria-label="عرض الموقع بالعربية">عربي</a>
+      <button class="tool theme" type="button" data-theme-toggle data-dark="Switch to dark mode" data-light="Switch to light mode" aria-label="Switch to dark mode"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg><span class="tl">Theme</span></button>
+    </div>
+    <a class="btn mcv" href="assets/docs/Mohamed_Sami_Marey_CV.pdf" download>Download CV (PDF)</a>
+  </nav>
 </header>
 
 <main id="top">
@@ -393,23 +613,42 @@ dialog.vid video{width:100%;border-radius:12px}
       <div class="portrait-frame"><img class="portrait" src="assets/img/portrait.webp" alt="Portrait of Mohamed Sami Marey" width="260" height="325"></div>
     </div>
 
-    <div class="schedule">
-      <div class="sched-head">
-        <strong>Career schedule</strong>
-        <div class="lanes" role="group" aria-label="Show lanes">
-          <button class="lane-btn" data-lane="role" aria-pressed="true" style="--c:var(--blue)"><i></i>Roles</button>
-          <button class="lane-btn" data-lane="learn" aria-pressed="true" style="--c:var(--sky)"><i></i>AI learning</button>
-          <button class="lane-btn" data-lane="sys" aria-pressed="true" style="--c:var(--green)"><i></i>Systems I built</button>
-          <button class="lane-btn" data-lane="cert" aria-pressed="true" style="--c:var(--amber)"><i></i>Certifications</button>
-        </div>
+    <div class="cpath">
+      <div class="cp-head">
+        <strong>Career critical path</strong>
+        <div class="cp-legend"><span><i></i>Critical path</span><span><i class="dash"></i>Supporting activity</span><span><i class="ms"></i>Next milestone</span></div>
+        <button class="cp-replay" type="button" id="cpReplay">Run the path</button>
       </div>
-      <div class="sched-scroll"><div class="gantt" id="gantt" role="img" aria-label="Career timeline 2020 to 2027. Talaat Moustafa Group 2020 to 2024, EDECS 2024 to 2025, Mehwar Al-Eqtisad from April 2025. In 2026: learning n8n automation and AI prompt engineering, and building Project Pulse, Horizon Build, Turnaround, the 4D portfolio and the Al-Asala schedules. PMI certifications in 2023 and 2024."></div></div>
+      <div class="cp-scroll"><svg class="cp-svg" id="cpSvg" viewBox="0 0 1200 330" role="group" aria-label="Career critical path from a BSc in 2018 to AI-driven planning in 2026, with the certifications and courses that fed each step"></svg></div>
+      <p class="cp-hint">Swipe to follow the path</p>
+      <script type="application/json" id="cpData">{
+"nodes":[
+{"id":"bsc","k":"crit","x":80,"y":165,"t":"BSc 2018","s":"Structural, Honours","d":"2018","info":"BSc Structural Engineering, El-Shorouk Academy: Honours (Excellent); graduation project in project management, 1st rank.","href":"#certificates"},
+{"id":"tmg","k":"crit","x":252,"y":165,"t":"TMG 2020","s":"Planning Engineer","d":"Jul 2020 – Jul 2021","info":"Planning Engineer, Talaat Moustafa Group: El Alamein New City (200 buildings) and New Cairo; schedules of 20,000 activities.","href":"#experience"},
+{"id":"senior","k":"crit","x":424,"y":165,"t":"Promoted 2021","s":"Senior Planning Eng.","d":"Aug 2021 – Oct 2024","info":"Promoted to Senior Planning Engineer: Mazarine and Sawary, a 50,000-activity programme; 90 days of delay recovered.","href":"#experience"},
+{"id":"edecs","k":"crit","x":596,"y":165,"t":"EDECS 2024","s":"High Speed Rail","d":"Nov 2024 – Apr 2025","info":"Senior Planning Engineer, EDECS: High Speed Rail viaduct works and October Gardens City.","href":"#p-hsr"},
+{"id":"mehwar","k":"crit","x":768,"y":165,"t":"Mehwar 2025","s":"TBC, Riyadh","d":"Apr 2025 – present","info":"Senior Planning Engineer, Mehwar Al-Eqtisad: 64 sports halls and 41 schools for TBC, more than 113,000 P6 activities.","href":"#projects"},
+{"id":"ai","k":"crit","x":940,"y":165,"t":"AI 2026","s":"Built into planning","d":"2026","info":"AI built into the planning job: Turnaround, the 4D portfolio, Horizon Build and the Al-Asala schedules.","href":"#work"},
+{"id":"next","k":"ms","x":1112,"y":165,"t":"Next role","s":"Open to offers","d":"Next","info":"Open to senior roles in planning, project controls and construction digital transformation, in Saudi Arabia and the region.","href":"#contact"},
+{"id":"bim","k":"sup","x":166,"y":282,"t":"Revit / BIM","s":"Autodesk certified","d":"Feb 2018","info":"Autodesk Certified Professional, Revit Structure (Feb 2018); Revit Structure BIM Engineer Diploma.","href":"#certificates"},
+{"id":"teach","k":"sup","x":338,"y":50,"t":"P6 teaching","s":"150 students","d":"Jan – Mar 2021","info":"Part-time teaching assistant, El-Shorouk Academy: taught Primavera P6 to 150 engineering students.","href":"#experience"},
+{"id":"pmi","k":"sup","x":510,"y":50,"t":"PMP · RMP · SP","s":"PMI, 2023–24","d":"2023 – 2024","info":"PMP (Apr 2023), PMI-RMP (Oct 2023) and PMI-SP (May 2024): three PMI credentials in 13 months.","href":"#certificates"},
+{"id":"dac","k":"sup","x":682,"y":282,"t":"Delay + cost","s":"EOT and CEC, 2024","d":"2024","info":"Delay Analysis & EOT Claims (May 2024) and Cost Estimation & Cost Control (Oct 2024).","href":"#certificates"},
+{"id":"n8n","k":"sup","x":854,"y":50,"t":"n8n + AI","s":"2025–26","d":"2025 – 2026","info":"n8n Automation and Workflow course (Oct 2025), then a full year of AI prompt engineering in 2026.","href":"#ai-year"}
+],
+"crit":["bsc","tmg","senior","edecs","mehwar","ai","next"],
+"links":[["bim","tmg"],["teach","senior"],["pmi","edecs"],["dac","mehwar"],["n8n","ai"]],
+"dd":{"x":1040,"label":"Data date · Nov 2026"}
+}</script>
     </div>
 
-    <div class="proof">
-      <div style="--c:var(--green)"><b data-count="20" data-pre="3 days → " data-suf=" min">3 days → 20 min</b><span>weekly P6 update for 32 schools</span></div>
-      <div style="--c:var(--sky)"><b data-count="113116" data-suf=" activities">113,116 activities</b><span>across 41 schools and 64 sports halls</span></div>
-      <div style="--c:var(--violet)"><b data-count="16" data-suf=" weekly cycles">16 weekly cycles</b><span>run end to end since July 2026</span></div>
+    <div class="impact" aria-label="Career figures">
+      <a class="imp" href="#projects" style="--c:var(--sky)"><b data-count="113116">113,116</b><span>P6 activities planned and controlled across 41 schools and 64 sports halls</span><em>See the projects →</em></a>
+      <a class="imp" href="#turnaround" style="--c:var(--green)"><b data-count="20" data-pre="3 days → " data-suf=" min">3 days → 20 min</b><span>weekly P6 update for 32 schools, after I built Turnaround</span><em>See the case study →</em></a>
+      <a class="imp" href="#eot" style="--c:var(--coral)"><b data-count="180" data-suf=" days">180 days</b><span>extension of time approved from claims I supported</span><em>See EOT claims →</em></a>
+      <a class="imp" href="#experience" style="--c:var(--violet)"><b data-count="90" data-suf=" days">90 days</b><span>of project delay recovered with recovery schedules</span><em>See experience →</em></a>
+      <a class="imp" href="#experience" style="--c:var(--amber)"><b data-count="5000">5,000</b><span>workforce planned: manpower plans, S-curves and histograms</span><em>See experience →</em></a>
+      <a class="imp" href="#experience" style="--c:var(--teal)"><b data-count="2" data-pre="SAR " data-suf="B+">SAR 2B+</b><span>project portfolios in Saudi Arabia, plus more than EGP 4 billion in Egypt</span><em>See experience →</em></a>
     </div>
   </div>
 </section>
@@ -431,18 +670,6 @@ dialog.vid video{width:100%;border-radius:12px}
   </div>
 </section>
 
-<!-- ================= 2026 WITH AI ================= -->
-<section class="ai" id="ai-year" aria-labelledby="ai-title">
-  <div class="wrap">
-    <div class="sec-intro">
-      <h2 id="ai-title">2026: the year I brought AI into planning</h2>
-      <p class="muted">I spent the year learning n8n automation and AI prompt engineering, then putting them to work on my own programme. Pick a month to see what changed.</p>
-    </div>
-    <div class="months" role="tablist" aria-label="Months of 2026" id="months"></div>
-    <div class="ai-detail" id="aiDetail" aria-live="polite"></div>
-  </div>
-</section>
-
 <!-- ================= PROJECTS ================= -->
 <section id="projects" aria-labelledby="proj-title">
   <div class="wrap">
@@ -450,12 +677,60 @@ dialog.vid video{width:100%;border-radius:12px}
       <h2 id="proj-title">Projects I plan and control</h2>
       <p class="muted">Activity counts come from the P6 schedules I built and update; budgets are rounded for this public version. Switch the measure to compare the programmes.</p>
     </div>
+    <div class="pmap" id="pmap">
+      <div class="pmap-map">
+        <div class="pmap-bar">
+          <b>Where I've planned</b>
+          <div class="pmap-chips" role="group" aria-label="Filter the map">
+            <button type="button" data-f="all" aria-pressed="true">All</button>
+            <button type="button" data-f="KSA" aria-pressed="false">Saudi Arabia</button>
+            <button type="button" data-f="EG" aria-pressed="false">Egypt</button>
+          </div>
+        </div>
+        <svg viewBox="-10 -10 775 452" role="group" aria-label="Map of Saudi Arabia and Egypt with project locations">
+          <path class="pm-dots" d="M444 404h0M434 393h0M444 393h0M544 393h0M424 382h0M434 382h0M444 382h0M464 382h0M474 382h0M484 382h0M494 382h0M504 382h0M514 382h0M524 382h0M534 382h0M544 382h0M414 372h0M424 372h0M434 372h0M444 372h0M454 372h0M464 372h0M474 372h0M484 372h0M494 372h0M504 372h0M514 372h0M524 372h0M534 372h0M544 372h0M554 372h0M414 361h0M424 361h0M434 361h0M444 361h0M454 361h0M464 361h0M474 361h0M484 361h0M494 361h0M504 361h0M514 361h0M524 361h0M534 361h0M544 361h0M554 361h0M564 361h0M404 350h0M414 350h0M424 350h0M434 350h0M444 350h0M454 350h0M464 350h0M474 350h0M484 350h0M494 350h0M504 350h0M514 350h0M524 350h0M534 350h0M544 350h0M554 350h0M564 350h0M574 350h0M584 350h0M594 350h0M604 350h0M404 339h0M414 339h0M424 339h0M434 339h0M444 339h0M454 339h0M464 339h0M474 339h0M484 339h0M494 339h0M504 339h0M514 339h0M524 339h0M534 339h0M544 339h0M554 339h0M564 339h0M574 339h0M584 339h0M594 339h0M604 339h0M614 339h0M623 339h0M633 339h0M643 339h0M653 339h0M663 339h0M394 328h0M404 328h0M414 328h0M424 328h0M434 328h0M444 328h0M454 328h0M464 328h0M474 328h0M484 328h0M494 328h0M504 328h0M514 328h0M524 328h0M534 328h0M544 328h0M554 328h0M564 328h0M574 328h0M584 328h0M594 328h0M604 328h0M614 328h0M623 328h0M633 328h0M643 328h0M653 328h0M663 328h0M673 328h0M683 328h0M693 328h0M384 317h0M394 317h0M404 317h0M414 317h0M424 317h0M434 317h0M444 317h0M454 317h0M464 317h0M474 317h0M484 317h0M494 317h0M504 317h0M514 317h0M524 317h0M534 317h0M544 317h0M554 317h0M564 317h0M574 317h0M584 317h0M594 317h0M604 317h0M614 317h0M623 317h0M633 317h0M643 317h0M653 317h0M663 317h0M673 317h0M683 317h0M693 317h0M703 317h0M713 317h0M723 317h0M364 306h0M374 306h0M384 306h0M394 306h0M404 306h0M414 306h0M424 306h0M434 306h0M444 306h0M454 306h0M464 306h0M474 306h0M484 306h0M494 306h0M504 306h0M514 306h0M524 306h0M534 306h0M544 306h0M554 306h0M564 306h0M574 306h0M584 306h0M594 306h0M604 306h0M614 306h0M623 306h0M633 306h0M643 306h0M653 306h0M663 306h0M673 306h0M683 306h0M693 306h0M703 306h0M713 306h0M723 306h0M364 295h0M374 295h0M384 295h0M394 295h0M404 295h0M414 295h0M424 295h0M434 295h0M444 295h0M454 295h0M464 295h0M474 295h0M484 295h0M494 295h0M504 295h0M514 295h0M524 295h0M534 295h0M544 295h0M554 295h0M564 295h0M574 295h0M584 295h0M594 295h0M604 295h0M614 295h0M623 295h0M633 295h0M643 295h0M653 295h0M663 295h0M673 295h0M683 295h0M693 295h0M703 295h0M713 295h0M723 295h0M354 284h0M364 284h0M374 284h0M384 284h0M394 284h0M404 284h0M414 284h0M424 284h0M434 284h0M444 284h0M454 284h0M464 284h0M474 284h0M484 284h0M494 284h0M504 284h0M514 284h0M524 284h0M534 284h0M544 284h0M554 284h0M564 284h0M574 284h0M584 284h0M594 284h0M604 284h0M614 284h0M623 284h0M633 284h0M643 284h0M653 284h0M663 284h0M673 284h0M683 284h0M693 284h0M703 284h0M713 284h0M723 284h0M733 284h0M354 273h0M364 273h0M374 273h0M384 273h0M394 273h0M404 273h0M414 273h0M424 273h0M434 273h0M444 273h0M454 273h0M464 273h0M474 273h0M484 273h0M494 273h0M504 273h0M514 273h0M524 273h0M534 273h0M544 273h0M554 273h0M564 273h0M574 273h0M584 273h0M594 273h0M604 273h0M614 273h0M623 273h0M633 273h0M643 273h0M653 273h0M663 273h0M673 273h0M683 273h0M693 273h0M703 273h0M713 273h0M723 273h0M733 273h0M354 262h0M364 262h0M374 262h0M384 262h0M394 262h0M404 262h0M414 262h0M424 262h0M434 262h0M444 262h0M454 262h0M464 262h0M474 262h0M484 262h0M494 262h0M504 262h0M514 262h0M524 262h0M534 262h0M544 262h0M554 262h0M564 262h0M574 262h0M584 262h0M594 262h0M604 262h0M614 262h0M623 262h0M633 262h0M643 262h0M653 262h0M663 262h0M673 262h0M683 262h0M693 262h0M703 262h0M713 262h0M723 262h0M733 262h0M354 251h0M364 251h0M374 251h0M384 251h0M394 251h0M404 251h0M414 251h0M424 251h0M434 251h0M444 251h0M454 251h0M464 251h0M474 251h0M484 251h0M494 251h0M504 251h0M514 251h0M524 251h0M534 251h0M544 251h0M554 251h0M564 251h0M574 251h0M584 251h0M594 251h0M604 251h0M614 251h0M623 251h0M633 251h0M643 251h0M653 251h0M663 251h0M673 251h0M683 251h0M693 251h0M703 251h0M713 251h0M723 251h0M733 251h0M344 240h0M354 240h0M364 240h0M374 240h0M384 240h0M394 240h0M404 240h0M414 240h0M424 240h0M434 240h0M444 240h0M454 240h0M464 240h0M474 240h0M484 240h0M494 240h0M504 240h0M514 240h0M524 240h0M534 240h0M544 240h0M554 240h0M564 240h0M574 240h0M584 240h0M594 240h0M604 240h0M614 240h0M623 240h0M633 240h0M643 240h0M653 240h0M663 240h0M344 230h0M354 230h0M364 230h0M374 230h0M384 230h0M394 230h0M404 230h0M414 230h0M424 230h0M434 230h0M444 230h0M454 230h0M464 230h0M474 230h0M484 230h0M494 230h0M504 230h0M514 230h0M524 230h0M534 230h0M544 230h0M554 230h0M564 230h0M574 230h0M584 230h0M594 230h0M604 230h0M614 230h0M623 230h0M633 230h0M643 230h0M653 230h0M334 219h0M344 219h0M354 219h0M364 219h0M374 219h0M384 219h0M394 219h0M404 219h0M414 219h0M424 219h0M434 219h0M444 219h0M454 219h0M464 219h0M474 219h0M484 219h0M494 219h0M504 219h0M514 219h0M524 219h0M534 219h0M544 219h0M554 219h0M564 219h0M574 219h0M584 219h0M594 219h0M604 219h0M614 219h0M623 219h0M633 219h0M643 219h0M324 208h0M334 208h0M344 208h0M354 208h0M364 208h0M374 208h0M384 208h0M394 208h0M404 208h0M414 208h0M424 208h0M434 208h0M444 208h0M454 208h0M464 208h0M474 208h0M484 208h0M494 208h0M504 208h0M514 208h0M524 208h0M534 208h0M544 208h0M554 208h0M564 208h0M574 208h0M584 208h0M594 208h0M604 208h0M614 208h0M623 208h0M633 208h0M643 208h0M314 197h0M324 197h0M334 197h0M344 197h0M354 197h0M364 197h0M374 197h0M384 197h0M394 197h0M404 197h0M414 197h0M424 197h0M434 197h0M444 197h0M454 197h0M464 197h0M474 197h0M484 197h0M494 197h0M504 197h0M514 197h0M524 197h0M534 197h0M544 197h0M554 197h0M564 197h0M574 197h0M584 197h0M594 197h0M604 197h0M614 197h0M623 197h0M314 186h0M324 186h0M334 186h0M344 186h0M354 186h0M364 186h0M374 186h0M384 186h0M394 186h0M404 186h0M414 186h0M424 186h0M434 186h0M444 186h0M454 186h0M464 186h0M474 186h0M484 186h0M494 186h0M504 186h0M514 186h0M524 186h0M534 186h0M544 186h0M554 186h0M564 186h0M574 186h0M584 186h0M594 186h0M604 186h0M614 186h0M294 175h0M304 175h0M314 175h0M324 175h0M334 175h0M344 175h0M354 175h0M364 175h0M374 175h0M384 175h0M394 175h0M404 175h0M414 175h0M424 175h0M434 175h0M444 175h0M454 175h0M464 175h0M474 175h0M484 175h0M494 175h0M504 175h0M514 175h0M524 175h0M534 175h0M544 175h0M554 175h0M564 175h0M574 175h0M584 175h0M594 175h0M604 175h0M614 175h0M294 164h0M304 164h0M314 164h0M324 164h0M334 164h0M344 164h0M354 164h0M364 164h0M374 164h0M384 164h0M394 164h0M404 164h0M414 164h0M424 164h0M434 164h0M444 164h0M454 164h0M464 164h0M474 164h0M484 164h0M494 164h0M504 164h0M514 164h0M524 164h0M534 164h0M544 164h0M554 164h0M564 164h0M574 164h0M584 164h0M594 164h0M604 164h0M294 153h0M304 153h0M314 153h0M324 153h0M334 153h0M344 153h0M354 153h0M364 153h0M374 153h0M384 153h0M394 153h0M404 153h0M414 153h0M424 153h0M434 153h0M444 153h0M454 153h0M464 153h0M474 153h0M484 153h0M494 153h0M504 153h0M514 153h0M524 153h0M534 153h0M544 153h0M554 153h0M564 153h0M574 153h0M584 153h0M594 153h0M604 153h0M284 142h0M294 142h0M304 142h0M314 142h0M324 142h0M334 142h0M344 142h0M354 142h0M364 142h0M374 142h0M384 142h0M394 142h0M404 142h0M414 142h0M424 142h0M434 142h0M444 142h0M454 142h0M464 142h0M474 142h0M484 142h0M494 142h0M504 142h0M514 142h0M524 142h0M534 142h0M544 142h0M554 142h0M564 142h0M574 142h0M584 142h0M594 142h0M604 142h0M274 131h0M284 131h0M294 131h0M304 131h0M314 131h0M324 131h0M334 131h0M344 131h0M354 131h0M364 131h0M374 131h0M384 131h0M394 131h0M404 131h0M414 131h0M424 131h0M434 131h0M444 131h0M454 131h0M464 131h0M474 131h0M484 131h0M494 131h0M504 131h0M514 131h0M524 131h0M534 131h0M544 131h0M554 131h0M564 131h0M574 131h0M584 131h0M594 131h0M264 120h0M274 120h0M284 120h0M294 120h0M304 120h0M314 120h0M324 120h0M334 120h0M344 120h0M354 120h0M364 120h0M374 120h0M384 120h0M394 120h0M404 120h0M414 120h0M424 120h0M434 120h0M444 120h0M454 120h0M464 120h0M474 120h0M484 120h0M494 120h0M504 120h0M514 120h0M524 120h0M534 120h0M544 120h0M554 120h0M564 120h0M574 120h0M584 120h0M264 109h0M274 109h0M284 109h0M294 109h0M304 109h0M314 109h0M324 109h0M334 109h0M344 109h0M354 109h0M364 109h0M374 109h0M384 109h0M394 109h0M404 109h0M414 109h0M424 109h0M434 109h0M444 109h0M454 109h0M464 109h0M474 109h0M484 109h0M494 109h0M504 109h0M514 109h0M524 109h0M534 109h0M544 109h0M554 109h0M564 109h0M574 109h0M254 99h0M264 99h0M274 99h0M284 99h0M294 99h0M304 99h0M314 99h0M324 99h0M334 99h0M344 99h0M354 99h0M364 99h0M374 99h0M384 99h0M394 99h0M404 99h0M414 99h0M424 99h0M434 99h0M444 99h0M454 99h0M464 99h0M474 99h0M484 99h0M494 99h0M504 99h0M514 99h0M524 99h0M534 99h0M544 99h0M554 99h0M564 99h0M254 88h0M264 88h0M274 88h0M284 88h0M294 88h0M304 88h0M314 88h0M324 88h0M334 88h0M344 88h0M354 88h0M364 88h0M374 88h0M384 88h0M394 88h0M404 88h0M414 88h0M424 88h0M434 88h0M444 88h0M454 88h0M464 88h0M474 88h0M484 88h0M494 88h0M504 88h0M514 88h0M524 88h0M534 88h0M544 88h0M254 77h0M264 77h0M284 77h0M294 77h0M304 77h0M314 77h0M324 77h0M334 77h0M344 77h0M354 77h0M364 77h0M374 77h0M384 77h0M394 77h0M404 77h0M414 77h0M424 77h0M434 77h0M444 77h0M454 77h0M464 77h0M474 77h0M294 66h0M304 66h0M314 66h0M324 66h0M334 66h0M344 66h0M354 66h0M364 66h0M374 66h0M384 66h0M394 66h0M404 66h0M414 66h0M424 66h0M434 66h0M444 66h0M454 66h0M464 66h0M314 55h0M324 55h0M334 55h0M344 55h0M354 55h0M364 55h0M374 55h0M384 55h0M394 55h0M404 55h0M414 55h0M424 55h0M434 55h0M444 55h0M324 44h0M334 44h0M344 44h0M354 44h0M364 44h0M374 44h0M384 44h0M394 44h0M404 44h0M414 44h0M424 44h0M434 44h0M314 33h0M324 33h0M334 33h0M344 33h0M354 33h0M364 33h0M374 33h0M384 33h0M394 33h0M404 33h0M414 33h0M424 33h0M304 22h0M314 22h0M324 22h0M334 22h0M344 22h0M354 22h0M364 22h0M374 22h0M384 22h0M394 22h0M404 22h0M334 11h0M344 11h0M354 11h0M364 11h0M374 11h0M384 11h0"/>
+          <path class="pm-dots" d="M15 262h0M25 262h0M35 262h0M45 262h0M55 262h0M65 262h0M75 262h0M85 262h0M95 262h0M105 262h0M115 262h0M125 262h0M135 262h0M145 262h0M155 262h0M175 262h0M185 262h0M195 262h0M205 262h0M214 262h0M224 262h0M234 262h0M244 262h0M254 262h0M264 262h0M274 262h0M284 262h0M294 262h0M15 251h0M25 251h0M35 251h0M45 251h0M55 251h0M65 251h0M75 251h0M85 251h0M95 251h0M105 251h0M115 251h0M125 251h0M135 251h0M145 251h0M155 251h0M165 251h0M175 251h0M185 251h0M195 251h0M205 251h0M214 251h0M224 251h0M234 251h0M244 251h0M254 251h0M264 251h0M274 251h0M15 240h0M25 240h0M35 240h0M45 240h0M55 240h0M65 240h0M75 240h0M85 240h0M95 240h0M105 240h0M115 240h0M125 240h0M135 240h0M145 240h0M155 240h0M165 240h0M175 240h0M185 240h0M195 240h0M205 240h0M214 240h0M224 240h0M234 240h0M244 240h0M254 240h0M264 240h0M15 230h0M25 230h0M35 230h0M45 230h0M55 230h0M65 230h0M75 230h0M85 230h0M95 230h0M105 230h0M115 230h0M125 230h0M135 230h0M145 230h0M155 230h0M165 230h0M175 230h0M185 230h0M195 230h0M205 230h0M214 230h0M224 230h0M234 230h0M244 230h0M254 230h0M264 230h0M15 219h0M25 219h0M35 219h0M45 219h0M55 219h0M65 219h0M75 219h0M85 219h0M95 219h0M105 219h0M115 219h0M125 219h0M135 219h0M145 219h0M155 219h0M165 219h0M175 219h0M185 219h0M195 219h0M205 219h0M214 219h0M224 219h0M234 219h0M244 219h0M254 219h0M15 208h0M25 208h0M35 208h0M45 208h0M55 208h0M65 208h0M75 208h0M85 208h0M95 208h0M105 208h0M115 208h0M125 208h0M135 208h0M145 208h0M155 208h0M165 208h0M175 208h0M185 208h0M195 208h0M205 208h0M214 208h0M224 208h0M234 208h0M244 208h0M254 208h0M15 197h0M25 197h0M35 197h0M45 197h0M55 197h0M65 197h0M75 197h0M85 197h0M95 197h0M105 197h0M115 197h0M125 197h0M135 197h0M145 197h0M155 197h0M165 197h0M175 197h0M185 197h0M195 197h0M205 197h0M214 197h0M224 197h0M234 197h0M244 197h0M254 197h0M15 186h0M25 186h0M35 186h0M45 186h0M55 186h0M65 186h0M75 186h0M85 186h0M95 186h0M105 186h0M115 186h0M125 186h0M135 186h0M145 186h0M155 186h0M165 186h0M175 186h0M185 186h0M195 186h0M205 186h0M214 186h0M224 186h0M234 186h0M244 186h0M15 175h0M25 175h0M35 175h0M45 175h0M55 175h0M65 175h0M75 175h0M85 175h0M95 175h0M105 175h0M115 175h0M125 175h0M135 175h0M145 175h0M155 175h0M165 175h0M175 175h0M185 175h0M195 175h0M205 175h0M214 175h0M224 175h0M234 175h0M15 164h0M25 164h0M35 164h0M45 164h0M55 164h0M65 164h0M75 164h0M85 164h0M95 164h0M105 164h0M115 164h0M125 164h0M135 164h0M145 164h0M155 164h0M165 164h0M175 164h0M185 164h0M195 164h0M205 164h0M214 164h0M224 164h0M234 164h0M15 153h0M25 153h0M35 153h0M45 153h0M55 153h0M65 153h0M75 153h0M85 153h0M95 153h0M105 153h0M115 153h0M125 153h0M135 153h0M145 153h0M155 153h0M165 153h0M175 153h0M185 153h0M195 153h0M205 153h0M214 153h0M224 153h0M15 142h0M25 142h0M35 142h0M45 142h0M55 142h0M65 142h0M75 142h0M85 142h0M95 142h0M105 142h0M115 142h0M125 142h0M135 142h0M145 142h0M155 142h0M165 142h0M175 142h0M185 142h0M195 142h0M205 142h0M214 142h0M224 142h0M15 131h0M25 131h0M35 131h0M45 131h0M55 131h0M65 131h0M75 131h0M85 131h0M95 131h0M105 131h0M115 131h0M125 131h0M135 131h0M145 131h0M155 131h0M165 131h0M175 131h0M185 131h0M195 131h0M205 131h0M214 131h0M224 131h0M15 120h0M25 120h0M35 120h0M45 120h0M55 120h0M65 120h0M75 120h0M85 120h0M95 120h0M105 120h0M115 120h0M125 120h0M135 120h0M145 120h0M155 120h0M165 120h0M175 120h0M185 120h0M195 120h0M205 120h0M214 120h0M15 109h0M25 109h0M35 109h0M45 109h0M55 109h0M65 109h0M75 109h0M85 109h0M95 109h0M105 109h0M115 109h0M125 109h0M135 109h0M145 109h0M155 109h0M165 109h0M175 109h0M185 109h0M195 109h0M205 109h0M214 109h0M224 109h0M234 109h0M15 99h0M25 99h0M35 99h0M45 99h0M55 99h0M65 99h0M75 99h0M85 99h0M95 99h0M105 99h0M115 99h0M125 99h0M135 99h0M145 99h0M155 99h0M165 99h0M175 99h0M185 99h0M195 99h0M205 99h0M214 99h0M224 99h0M234 99h0M15 88h0M25 88h0M35 88h0M45 88h0M55 88h0M65 88h0M75 88h0M85 88h0M95 88h0M105 88h0M115 88h0M125 88h0M135 88h0M145 88h0M155 88h0M165 88h0M175 88h0M185 88h0M195 88h0M214 88h0M224 88h0M234 88h0M15 77h0M25 77h0M35 77h0M45 77h0M55 77h0M65 77h0M75 77h0M85 77h0M95 77h0M105 77h0M115 77h0M125 77h0M135 77h0M145 77h0M155 77h0M165 77h0M175 77h0M185 77h0M195 77h0M205 77h0M214 77h0M224 77h0M234 77h0M244 77h0M15 66h0M25 66h0M35 66h0M45 66h0M55 66h0M65 66h0M75 66h0M85 66h0M95 66h0M105 66h0M115 66h0M125 66h0M135 66h0M145 66h0M155 66h0M165 66h0M175 66h0M185 66h0M205 66h0M214 66h0M224 66h0M234 66h0M244 66h0M15 55h0M25 55h0M35 55h0M45 55h0M55 55h0M65 55h0M75 55h0M85 55h0M95 55h0M105 55h0M115 55h0M125 55h0M135 55h0M145 55h0M155 55h0M165 55h0M175 55h0M185 55h0M195 55h0M205 55h0M214 55h0M224 55h0M234 55h0M244 55h0M15 44h0M25 44h0M35 44h0M45 44h0M55 44h0M65 44h0M75 44h0M85 44h0M95 44h0M105 44h0M115 44h0M125 44h0M135 44h0M145 44h0M155 44h0M165 44h0M175 44h0M185 44h0M195 44h0M205 44h0M214 44h0M224 44h0M234 44h0M15 33h0M25 33h0M35 33h0M45 33h0M55 33h0M65 33h0M75 33h0M85 33h0M95 33h0M105 33h0M125 33h0M135 33h0M145 33h0M155 33h0M165 33h0M175 33h0M185 33h0M195 33h0M205 33h0M214 33h0M224 33h0M234 33h0M15 22h0M25 22h0M35 22h0M45 22h0M55 22h0M65 22h0M145 22h0M155 22h0M165 22h0M175 22h0"/>
+          <text class="pm-label" x="560" y="330">SAUDI ARABIA</text>
+          <text class="pm-label" x="60" y="230">EGYPT</text>
+          <text class="pm-sea" x="250" y="205" transform="rotate(52 250 205)">Red Sea</text>
+          <g id="pmPins"></g>
+        </svg>
+      </div>
+      <div class="pmap-panel" id="pmPanel" aria-live="polite"></div>
+      <script type="application/json" id="pmData">{
+"sum":{"t":"9 locations, 2 countries","s":"Schools, sports halls, rail and residential programmes across Saudi Arabia and Egypt.","hint":"Select a pin to see the programmes there."},
+"view":"View project →","viewEarlier":"See earlier programmes →",
+"countries":{"KSA":"Saudi Arabia","EG":"Egypt"},
+"sites":[
+{"id":"riyadh","x":530,"y":195,"lab":"r","f":"KSA","c":"#3B82F6","name":"Riyadh","items":[
+ {"t":"Central Region 32 Schools","s":"74,261 P6 activities · weekly control, 4D and reporting","c":"#3B82F6","href":"#p-schools"},
+ {"t":"Al-Asala 9 Traditional Schools","s":"9 cost-loaded schedules · 20,374 activities","c":"#F59E0B","href":"#p-asala"},
+ {"t":"64 Sports Halls","s":"Central halls · consultant SAMAA","c":"#14B8A6","href":"#p-halls"}]},
+{"id":"qassim","x":465,"y":153,"lab":"l","f":"KSA","c":"#14B8A6","name":"Qassim","items":[
+ {"t":"64 Sports Halls","s":"Central halls · baselines, VO revision, EOT claims","c":"#14B8A6","href":"#p-halls"}]},
+{"id":"madinah","x":361,"y":201,"lab":"l","f":"KSA","c":"#14B8A6","name":"Madinah","items":[
+ {"t":"64 Sports Halls","s":"Western halls · baselines and as-built schedules","c":"#14B8A6","href":"#p-halls"}]},
+{"id":"jeddah","x":359,"y":279,"lab":"l","f":"KSA","c":"#14B8A6","name":"Jeddah and Makkah","items":[
+ {"t":"64 Sports Halls","s":"Western halls · consultant BEEAH (Jeddah)","c":"#14B8A6","href":"#p-halls"}]},
+{"id":"qunfudhah","x":396,"y":340,"lab":"r","f":"KSA","c":"#14B8A6","name":"Al-Qunfudhah","items":[
+ {"t":"64 Sports Halls","s":"Western halls · baselines and as-built schedules","c":"#14B8A6","href":"#p-halls"}]},
+{"id":"alex","x":131,"y":26,"lab":"r","f":"EG","c":"#8B5CF6","name":"New Alexandria","items":[
+ {"t":"Sawary Villas & Buildings","s":"10 buildings and 156 villas · Talaat Moustafa Group","c":"#8B5CF6","href":"#p-sawary"}]},
+{"id":"alamein","x":108,"y":38,"lab":"l","f":"EG","c":"#8FA3BF","name":"El Alamein","items":[
+ {"t":"Mazarine","s":"285 villas · 50,000-activity programme with Sawary","c":"#8FA3BF","href":"#earlier"},
+ {"t":"El Alamein New City","s":"200 buildings · 20,000-activity schedules","c":"#8FA3BF","href":"#earlier"}]},
+{"id":"cairo","x":162,"y":57,"lab":"r","f":"EG","c":"#F43F5E","name":"Greater Cairo","items":[
+ {"t":"High Speed Rail","s":"Viaduct works · EDECS · consultant SYSTRA","c":"#F43F5E","href":"#p-hsr"},
+ {"t":"October Gardens City","s":"Urban development · EDECS","c":"#8FA3BF","href":"#earlier"},
+ {"t":"New Cairo","s":"Talaat Moustafa Group","c":"#8FA3BF","href":"#earlier"}]}
+]}</script>
+    </div>
     <div class="metric-switch" role="group" aria-label="Compare by">
       <button data-metric="budget" aria-pressed="true">Budget</button>
       <button data-metric="acts" aria-pressed="false">P6 activities</button>
     </div>
     <div class="projects" id="projGrid"></div>
-    <div class="earlier">
+    <div class="earlier" id="earlier">
       <table>
         <caption class="muted" style="text-align:left;padding:14px 16px 0;font-weight:700;color:var(--ink)">Earlier programmes</caption>
         <thead><tr><th>Programme</th><th>Client / contractor</th><th>Scope</th><th>P6 activities</th></tr></thead>
@@ -466,6 +741,46 @@ dialog.vid video{width:100%;border-radius:12px}
         </tbody>
       </table>
     </div>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
+<section id="experience" aria-labelledby="exp-title" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-intro"><h2 id="exp-title">Experience</h2><p class="muted">Projects worth about SAR 2 billion in Saudi Arabia and more than EGP 4 billion in Egypt.</p></div>
+    <div class="roles">
+      <div class="role-item"><div class="when">April 2025 – present</div><h3>Senior Planning Engineer</h3><div class="org">Mehwar Al-Eqtisad Co. (Al-Rajhi subsidiary), Riyadh · Owner NHC through TBC</div>
+        <ul><li>64 sports halls for TBC (31 Central, 33 Western): baselines, VO revision, as-built schedules and EOT claims.</li><li>32 Central Region schools and 9 Al-Asala schools: weekly P6 control; built the 9 Al-Asala schedules (20,374 activities) with Claude.</li><li>Built Turnaround, the 4D portfolio and Horizon Build.</li></ul></div>
+      <div class="role-item"><div class="when">November 2024 – April 2025</div><h3>Senior Planning Engineer</h3><div class="org">EDECS, Egypt</div><ul><li>High Speed Rail project; October Gardens City.</li></ul></div>
+      <div class="role-item"><div class="when">August 2021 – October 2024</div><h3>Senior Planning Engineer (promoted)</h3><div class="org">Talaat Moustafa Group, Egypt</div>
+        <ul><li>Project controls procedures, baselines and SBM for a 50,000-activity programme.</li><li>Recovery schedules that recovered 90 days of delay.</li><li>Manpower plans, S-curves and histograms for a 5,000-person workforce; interfaces with 5 EPC contractors.</li><li>EPC-wide control sheets that raised progress-tracking accuracy to 95%.</li></ul></div>
+      <div class="role-item"><div class="when">July 2020 – July 2021</div><h3>Planning Engineer</h3><div class="org">Talaat Moustafa Group, Egypt</div><ul><li>El Alamein New City (200 buildings); New Cairo project. Schedules of 20,000 activities.</li></ul></div>
+      <div class="role-item"><div class="when">Across roles</div><h3>Delay analysis and EOT claims</h3><ul><li>Supported submissions that secured 180 days of approved extension of time.</li><li>Prepared the School 158 sports hall claim (2026): Impacted As-Planned and Time Impact Analysis, 289 calendar days requested.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CERTIFICATES ================= -->
+<section id="certificates" aria-labelledby="cert-title" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-intro"><h2 id="cert-title">Certificates</h2><p class="muted">Three PMI credentials earned within 13 months, backed by specialist training in delay analysis and cost control. Select a certificate to view it.</p></div>
+    <div class="cert-shots" data-gallery>
+        <button class="shot" type="button" style="--k:var(--blue)" data-src="assets/img/CR01_pmp.webp"><img loading="lazy" src="assets/img/CR01_pmp_t.webp" alt="PMP certificate"><span><b>PMP</b><i><small class="sep"> · </small>Project Management Professional · PMI</i><em><small class="sep"> · </small>Granted Apr 2023 · valid to Apr 2029</em></span></button>
+        <button class="shot" type="button" style="--k:var(--coral)" data-src="assets/img/CR02_pmi_rmp.webp"><img loading="lazy" src="assets/img/CR02_pmi_rmp_t.webp" alt="PMI-RMP certificate"><span><b>PMI-RMP</b><i><small class="sep"> · </small>Risk Management Professional · PMI</i><em><small class="sep"> · </small>Granted Oct 2023 · valid to Oct 2029</em></span></button>
+        <button class="shot" type="button" style="--k:var(--green)" data-src="assets/img/CR03_pmi_sp.webp"><img loading="lazy" src="assets/img/CR03_pmi_sp_t.webp" alt="PMI-SP certificate"><span><b>PMI-SP</b><i><small class="sep"> · </small>Scheduling Professional · PMI</i><em><small class="sep"> · </small>Granted May 2024 · valid to May 2027</em></span></button>
+        <button class="shot" type="button" style="--k:var(--amber)" data-src="assets/img/CR04_delay_analysis_eot.webp"><img loading="lazy" src="assets/img/CR04_delay_analysis_eot_t.webp" alt="Delay Analysis &amp; EOT Claims certificate"><span><b>Delay Analysis &amp; EOT Claims</b><i><small class="sep"> · </small>Planning Force · certificate of achievement</i><em><small class="sep"> · </small>May 2024</em></span></button>
+        <button class="shot" type="button" style="--k:var(--teal)" data-src="assets/img/CR05_cost_estimation_control.webp"><img loading="lazy" src="assets/img/CR05_cost_estimation_control_t.webp" alt="Cost Estimation &amp; Cost Control certificate"><span><b>Cost Estimation &amp; Cost Control</b><i><small class="sep"> · </small>Planning Force · CEC diploma</i><em><small class="sep"> · </small>October 2024</em></span></button>
+        <button class="shot" type="button" style="--k:var(--violet)" data-src="assets/img/CR06_autodesk_revit_structure.webp"><img loading="lazy" src="assets/img/CR06_autodesk_revit_structure_t.webp" alt="Autodesk Certified Professional certificate"><span><b>Autodesk Certified Professional</b><i><small class="sep"> · </small>Revit Structure · Autodesk</i><em><small class="sep"> · </small>February 2018</em></span></button>
+    </div>
+    <h3 class="training-title">Education, training and memberships</h3>
+    <ul class="training">
+      <li>BSc Structural Engineering, El-Shorouk Academy, 2018, Honours (Excellent); graduation project in project management, 1st rank</li>
+      <li>n8n Automation and Workflow course, October 2025</li>
+      <li>AI generative courses in project management and planning</li>
+      <li>Certified Cost Professional (CCP) online course, Eng. Mohamed Elsaadany, 2026</li>
+      <li>Primavera P6 Advanced; Revit Structure BIM Engineer Diploma</li>
+      <li>Member of PMI, the Saudi Council of Engineers and the Egyptian Engineers Syndicate</li>
+    </ul>
   </div>
 </section>
 
@@ -496,6 +811,31 @@ dialog.vid video{width:100%;border-radius:12px}
           <div class="media"><video controls preload="none" playsinline poster="assets/video/turnaround_poster.jpg"><source src="assets/video/turnaround.mp4" type="video/mp4"></video></div>
           <div class="media-actions"><span class="caption">60-second walkthrough of one weekly cycle.</span></div>
         </div>
+      </div>
+      <div class="ba" data-ba>
+        <div class="ba-head">
+          <b>Before and after Turnaround</b>
+          <div class="ba-switch" role="group" aria-label="Weekly update workflow">
+            <button type="button" data-mode="before" aria-pressed="true">Manual</button>
+            <button type="button" data-mode="after" aria-pressed="false">Turnaround</button>
+          </div>
+        </div>
+        <ol class="ba-steps before">
+          <li>Collect progress from site engineers</li>
+          <li>Check every update by hand</li>
+          <li>Key the dates and % complete into P6</li>
+          <li>Fix the errors found after import</li>
+        </ol>
+        <ol class="ba-steps after" hidden>
+          <li>Engineers fill one standard sheet per school</li>
+          <li>Automated validation, school by school</li>
+          <li>Verified, P6-ready import files</li>
+          <li>Dashboard, site layout and weekly PDFs rebuilt</li>
+        </ol>
+        <div class="ba-row" data-row="before"><span>Manual</span><div class="ba-track"><div class="ba-fill" data-w="100" style="background:var(--coral)"></div></div><b>at least 3 days</b></div>
+        <div class="ba-row dim" data-row="after"><span>Turnaround</span><div class="ba-track"><div class="ba-fill" data-w="1.6" style="background:var(--green)"></div></div><b>about 20 minutes</b></div>
+        <p class="ba-cap before">Every week, before Turnaround: progress collected, checked and keyed into P6 by hand, then fixed after import errors. Management saw the status late and in mixed formats.</p>
+        <p class="ba-cap after" hidden>Every week now: verified sheets become P6 import files and every report rebuilds automatically. 16 weekly cycles in a row since July 2026.</p>
       </div>
       <div class="tabs" data-tabs>
         <div class="tablist" role="tablist" aria-label="Turnaround details">
@@ -732,46 +1072,6 @@ dialog.vid video{width:100%;border-radius:12px}
   </div>
 </section>
 
-<!-- ================= EXPERIENCE ================= -->
-<section id="experience" aria-labelledby="exp-title" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-intro"><h2 id="exp-title">Experience</h2><p class="muted">Projects worth about SAR 2 billion in Saudi Arabia and more than EGP 4 billion in Egypt.</p></div>
-    <div class="roles">
-      <div class="role-item"><div class="when">April 2025 – present</div><h3>Senior Planning Engineer</h3><div class="org">Mehwar Al-Eqtisad Co. (Al-Rajhi subsidiary), Riyadh · Owner NHC through TBC</div>
-        <ul><li>64 sports halls for TBC (31 Central, 33 Western): baselines, VO revision, as-built schedules and EOT claims.</li><li>32 Central Region schools and 9 Al-Asala schools: weekly P6 control; built the 9 Al-Asala schedules (20,374 activities) with Claude.</li><li>Built Turnaround, the 4D portfolio and Horizon Build.</li></ul></div>
-      <div class="role-item"><div class="when">November 2024 – April 2025</div><h3>Senior Planning Engineer</h3><div class="org">EDECS, Egypt</div><ul><li>High Speed Rail project; October Gardens City.</li></ul></div>
-      <div class="role-item"><div class="when">August 2021 – October 2024</div><h3>Senior Planning Engineer (promoted)</h3><div class="org">Talaat Moustafa Group, Egypt</div>
-        <ul><li>Project controls procedures, baselines and SBM for a 50,000-activity programme.</li><li>Recovery schedules that recovered 90 days of delay.</li><li>Manpower plans, S-curves and histograms for a 5,000-person workforce; interfaces with 5 EPC contractors.</li><li>EPC-wide control sheets that raised progress-tracking accuracy to 95%.</li></ul></div>
-      <div class="role-item"><div class="when">July 2020 – July 2021</div><h3>Planning Engineer</h3><div class="org">Talaat Moustafa Group, Egypt</div><ul><li>El Alamein New City (200 buildings); New Cairo project. Schedules of 20,000 activities.</li></ul></div>
-      <div class="role-item"><div class="when">Across roles</div><h3>Delay analysis and EOT claims</h3><ul><li>Supported submissions that secured 180 days of approved extension of time.</li><li>Prepared the School 158 sports hall claim (2026): Impacted As-Planned and Time Impact Analysis, 289 calendar days requested.</li></ul></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= CERTIFICATES ================= -->
-<section id="certificates" aria-labelledby="cert-title" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-intro"><h2 id="cert-title">Certificates</h2><p class="muted">Three PMI credentials earned within 13 months, backed by specialist training in delay analysis and cost control. Select a certificate to view it.</p></div>
-    <div class="cert-shots" data-gallery>
-        <button class="shot" type="button" style="--k:var(--blue)" data-src="assets/img/CR01_pmp.webp"><img loading="lazy" src="assets/img/CR01_pmp_t.webp" alt="PMP certificate"><span><b>PMP</b><i><small class="sep"> · </small>Project Management Professional · PMI</i><em><small class="sep"> · </small>Granted Apr 2023 · valid to Apr 2029</em></span></button>
-        <button class="shot" type="button" style="--k:var(--coral)" data-src="assets/img/CR02_pmi_rmp.webp"><img loading="lazy" src="assets/img/CR02_pmi_rmp_t.webp" alt="PMI-RMP certificate"><span><b>PMI-RMP</b><i><small class="sep"> · </small>Risk Management Professional · PMI</i><em><small class="sep"> · </small>Granted Oct 2023 · valid to Oct 2029</em></span></button>
-        <button class="shot" type="button" style="--k:var(--green)" data-src="assets/img/CR03_pmi_sp.webp"><img loading="lazy" src="assets/img/CR03_pmi_sp_t.webp" alt="PMI-SP certificate"><span><b>PMI-SP</b><i><small class="sep"> · </small>Scheduling Professional · PMI</i><em><small class="sep"> · </small>Granted May 2024 · valid to May 2027</em></span></button>
-        <button class="shot" type="button" style="--k:var(--amber)" data-src="assets/img/CR04_delay_analysis_eot.webp"><img loading="lazy" src="assets/img/CR04_delay_analysis_eot_t.webp" alt="Delay Analysis &amp; EOT Claims certificate"><span><b>Delay Analysis &amp; EOT Claims</b><i><small class="sep"> · </small>Planning Force · certificate of achievement</i><em><small class="sep"> · </small>May 2024</em></span></button>
-        <button class="shot" type="button" style="--k:var(--teal)" data-src="assets/img/CR05_cost_estimation_control.webp"><img loading="lazy" src="assets/img/CR05_cost_estimation_control_t.webp" alt="Cost Estimation &amp; Cost Control certificate"><span><b>Cost Estimation &amp; Cost Control</b><i><small class="sep"> · </small>Planning Force · CEC diploma</i><em><small class="sep"> · </small>October 2024</em></span></button>
-        <button class="shot" type="button" style="--k:var(--violet)" data-src="assets/img/CR06_autodesk_revit_structure.webp"><img loading="lazy" src="assets/img/CR06_autodesk_revit_structure_t.webp" alt="Autodesk Certified Professional certificate"><span><b>Autodesk Certified Professional</b><i><small class="sep"> · </small>Revit Structure · Autodesk</i><em><small class="sep"> · </small>February 2018</em></span></button>
-    </div>
-    <h3 class="training-title">Education, training and memberships</h3>
-    <ul class="training">
-      <li>BSc Structural Engineering, El-Shorouk Academy, 2018, Honours (Excellent); graduation project in project management, 1st rank</li>
-      <li>n8n Automation and Workflow course, October 2025</li>
-      <li>AI generative courses in project management and planning</li>
-      <li>Certified Cost Professional (CCP) online course, Eng. Mohamed Elsaadany, 2026</li>
-      <li>Primavera P6 Advanced; Revit Structure BIM Engineer Diploma</li>
-      <li>Member of PMI, the Saudi Council of Engineers and the Egyptian Engineers Syndicate</li>
-    </ul>
-  </div>
-</section>
-
 <section aria-labelledby="how-title" style="padding-top:0">
   <div class="wrap">
     <div class="sec-intro"><h2 id="how-title">How I work</h2><p class="muted">The rules behind every tool above.</p></div>
@@ -784,7 +1084,19 @@ dialog.vid video{width:100%;border-radius:12px}
   </div>
 </section>
 
-<section id="contact" aria-labelledby="contact-title" style="padding-top:0">
+<!-- ================= 2026 WITH AI ================= -->
+<section class="ai" id="ai-year" aria-labelledby="ai-title">
+  <div class="wrap">
+    <div class="sec-intro">
+      <h2 id="ai-title">2026: the year I brought AI into planning</h2>
+      <p class="muted">I spent the year learning n8n automation and AI prompt engineering, then putting them to work on my own programme. Pick a month to see what changed.</p>
+    </div>
+    <div class="months" role="tablist" aria-label="Months of 2026" id="months"></div>
+    <div class="ai-detail" id="aiDetail" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="contact" aria-labelledby="contact-title">
   <div class="wrap">
     <div class="contact">
       <div>
@@ -807,7 +1119,7 @@ dialog.vid video{width:100%;border-radius:12px}
 </section>
 </main>
 
-<footer><div class="wrap">Screens and videos are captured from working systems and shared with my employer's approval. © 2026 Mohamed Sami Marey.</div></footer>
+<footer><div class="wrap">Screens and videos are captured from working systems and shared with my employer's approval. © 2026 Mohamed Sami Marey.<span id="statsNote" hidden> Visits are counted anonymously with GoatCounter: no cookies, no personal data.</span></div></footer>
 
 <div class="tip" id="tip" role="tooltip"></div>
 <dialog class="lb" id="lb" aria-label="Screenshot preview">
@@ -821,6 +1133,37 @@ dialog.vid video{width:100%;border-radius:12px}
 <script>
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* ---------- Visitor statistics: GoatCounter, cookie-free, public site only ----------
+   1. Create a free account at https://www.goatcounter.com and choose a code, e.g. "mohamedsami".
+   2. Put that code between the quotes below and upload this file. Nothing is sent until then,
+      and nothing is ever sent when the page is opened from your own computer (file://). */
+const GOATCOUNTER_CODE = '';
+const track = (path, title) => { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: path, title: title || path, event: true}); } catch (e) {} };
+(() => {
+  if (!GOATCOUNTER_CODE || !/^https?:$/.test(location.protocol)) return;
+  const s = document.createElement('script'); s.async = true; s.src = 'https://gc.zgo.at/count.js';
+  s.setAttribute('data-goatcounter', 'https://' + GOATCOUNTER_CODE + '.goatcounter.com/count'); document.head.appendChild(s);
+  const note = document.getElementById('statsNote'); if (note) note.hidden = false;
+  const slug = t => (t || '').toLowerCase().replace(/[^a-z0-9؀-ۿ]+/g, '-').replace(/^-|-$/g, '');
+  // which sections recruiters actually reach
+  const seen = new Set();
+  const io = new IntersectionObserver(es => es.forEach(e => { const id = e.target.id; if (e.isIntersecting && !seen.has(id)) { seen.add(id); track('view/' + id); } }), {threshold: .35});
+  ['projects', 'experience', 'certificates', 'work', 'turnaround', 'eot', 'fourd', 'horizon', 'ai-year', 'contact'].forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
+  // photos and screenshots opened, by project or case study
+  document.addEventListener('click', e => {
+    const shot = e.target.closest('.shot[data-src]');
+    if (shot) { const p = shot.closest('.proj'), c = shot.closest('.case'), cert = shot.closest('#certificates');
+      track('photos/' + (p ? slug(p.querySelector('h3').textContent) : c ? c.id : cert ? 'certificates' : 'other')); }
+    const a = e.target.closest('a'); if (!a) return;
+    const href = a.getAttribute('href') || '';
+    if (a.hasAttribute('download')) track('cv-download');
+    else if (href.startsWith('mailto:')) track('contact/email');
+    else if (href.startsWith('tel:')) track('contact/phone');
+    else if (href.includes('linkedin.com')) track('contact/linkedin');
+  }, true);
+  document.addEventListener('play', e => { if (e.target.tagName === 'VIDEO' && !e.target.muted) { const src = e.target.currentSrc || ''; track('video/' + (src.split('/').pop() || 'video').replace('.mp4', '')); } }, true);
+})();
+
 /* ---------- Header: solid on scroll, progress, scrollspy ---------- */
 (() => {
   const hdr = document.getElementById('hdr'), bar = document.getElementById('progress');
@@ -831,76 +1174,10 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     hdr.classList.toggle('solid', y > innerHeight * 0.55);
     bar.style.width = (h > 0 ? y / h * 100 : 0) + '%';
     let cur = -1; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < 120) cur = i; });
+    if (h > 0 && y >= h - 4) cur = secs.length - 1; // at the very bottom the last section (Contact) can't reach the top
     links.forEach((a, i) => a.classList.toggle('active', i === cur));
   };
   addEventListener('scroll', onScroll, {passive: true}); onScroll();
-})();
-
-/* ---------- Career schedule ---------- */
-(() => {
-  const START = new Date(2020,0,1), END = new Date(2027,6,1), DATA = new Date(2026,10,19), BRK = new Date(2025,0,1), SPLIT = .38;
-  const f = d => d < BRK ? SPLIT*(d-START)/(BRK-START) : SPLIT + (1-SPLIT)*(d-BRK)/(END-BRK);
-  const pct = d => (f(d)*100).toFixed(2)+'%', span = (a,b) => ((f(b)-f(a))*100).toFixed(2)+'%';
-  const D = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y,m-1,d||1); };
-  const fmt = d => d.toLocaleDateString('en-GB',{month:'short',year:'numeric'});
-  const C = {blue:'#3B82F6',green:'#22C55E',violet:'#8B5CF6',amber:'#F59E0B',teal:'#14B8A6',sky:'#38BDF8',grey:'#8FA3BF',coral:'#F43F5E'};
-  const rows = [
-    {g:'role',name:'Talaat Moustafa Group',group:true},
-    {g:'role',name:'Planning Engineer',indent:true,bars:[['2020-07','2021-07',C.blue,'','El Alamein New City and New Cairo; 20,000-activity schedules.']]},
-    {g:'role',name:'Senior Planning Engineer',indent:true,bars:[['2021-08','2024-10',C.blue,'Promoted','Mazarine and Sawary; 50,000-activity programme; 90 days recovered.']]},
-    {g:'role',name:'P6 teaching assistant',indent:true,bars:[['2021-01','2021-03',C.grey,'','Taught Primavera P6 to 150 engineering students.']]},
-    {g:'role',name:'EDECS, Senior Planning Engineer',bars:[['2024-11','2025-04',C.blue,'','High Speed Rail project; October Gardens City.']]},
-    {g:'role',name:'Mehwar Al-Eqtisad, Senior PE',bars:[['2025-04','2026-11-19',C.blue,'','Schools and sports halls for TBC.'],['2026-11-19','2027-07',C.blue,'','Ongoing.',true]]},
-    {g:'role',name:'64 sports halls',indent:true,link:'#projects',bars:[['2025-09-10','2026-11-19','#60A5FA','64 halls','31 Central + 33 Western halls; baselines, VO revision, as-built and the School 158 EOT claim.']]},
-    {g:'role',name:'41 schools',indent:true,link:'#projects',bars:[['2026-06-08','2026-11-19','#60A5FA','41','32 Central Region schools (from Jun 2026) and 9 Al-Asala schools (Nov 2026).']]},
-    {g:'learn',name:'Learning AI and automation',group:true},
-    {g:'learn',name:'n8n automation',indent:true,bars:[['2025-10','2026-11-19',C.sky,'','n8n Automation and Workflow course (Oct 2025), then workflows through 2026.']]},
-    {g:'learn',name:'AI prompt engineering',indent:true,bars:[['2026-01','2026-11-19',C.sky,'2026','A full year of learning AI and integrating it into planning work.']]},
-    {g:'sys',name:'Systems I built',group:true},
-    {g:'sys',name:'Project Pulse',indent:true,link:'#horizon',bars:[['2026-03-16','2026-06-29',C.grey,'','First progress app, built with Lovable; replaced by Horizon Build.']]},
-    {g:'sys',name:'Horizon Build',indent:true,link:'#horizon',bars:[['2026-06-29','2026-11-19',C.teal,'','Manpower, equipment and issue tracker; live.']]},
-    {g:'sys',name:'Turnaround weekly system',indent:true,link:'#turnaround',bars:[['2026-07-30','2026-11-19',C.green,'','16 weekly cycles; 3 days → about 20 minutes.']]},
-    {g:'sys',name:'4D Portfolio',indent:true,link:'#fourd',bars:[['2026-10-13','2026-11-19',C.violet,'','Pilot on 13 Oct; release v3.9 on 8 Nov.']]},
-    {g:'sys',name:'Al-Asala 9 schedules',indent:true,link:'#projects',bars:[['2026-11-01','2026-11-19',C.amber,'','9 cost-loaded P6 schedules, 20,374 activities, built with Claude.']]},
-    {g:'cert',name:'PMI certifications',group:true},
-    {g:'cert',name:'PMP',indent:true,ms:[['2023-04','PMP','Project Management Professional']]},
-    {g:'cert',name:'PMI-RMP',indent:true,ms:[['2023-10','PMI-RMP','Risk Management Professional']]},
-    {g:'cert',name:'PMI-SP',indent:true,ms:[['2024-05','PMI-SP','Scheduling Professional']]},
-  ];
-  const g = document.getElementById('gantt');
-  let h = '<div class="g-axis"><div class="g-name">Activity</div><div class="ticks">';
-  [[2020,0,'2020'],[2021,0,'2021'],[2022,0,'2022'],[2023,0,'2023'],[2024,0,'2024'],[2025,0,'2025'],[2025,6,'Jul'],[2026,0,'2026'],[2026,6,'Jul'],[2027,0,'2027']]
-    .forEach(([y,m,t]) => h += `<span class="tick${m?' minor':''}" style="left:${pct(new Date(y,m,1))}">${t}</span>`);
-  h += '</div></div>';
-  rows.forEach((r,i) => {
-    const label = r.link ? `<a href="${r.link}">${r.name}</a>` : r.name;
-    h += `<div class="g-row${r.group?' group':''}" data-g="${r.g}"><div class="g-name${r.indent?' indent':''}">${label}</div><div class="g-track">`;
-    for (let y=2021; y<=2027; y++) h += `<span class="gridline${y===2025?' brk':''}" style="left:${pct(new Date(y,0,1))}"></span>`;
-    (r.bars||[]).forEach(([a,b,c,t,desc,fc]) => {
-      h += `<span class="g-bar${fc?' fc':''}" tabindex="0" data-tip="${r.name}|${fc?'Ongoing':fmt(D(a))+' – '+(D(b)>=DATA?'present':fmt(D(b)))}|${desc}" style="--c:${c};left:${pct(D(a))};width:${span(D(a),D(b))};background:${c};animation-delay:${(i*.05).toFixed(2)}s">${t||''}</span>`;
-    });
-    (r.ms||[]).forEach(([d,t,desc]) => h += `<span class="g-ms" tabindex="0" data-tip="${t}|${fmt(D(d))}|${desc}" style="left:${pct(D(d))}"></span>`);
-    h += '</div></div>';
-  });
-  const LW = matchMedia('(max-width:720px)').matches ? 150 : 300;
-  h += `<div class="datadate" style="left:calc(${LW}px + (100% - ${LW}px) * ${f(DATA).toFixed(4)})"><span>Today · 19 Nov 2026</span></div>`;
-  g.innerHTML = h;
-  g.parentElement.scrollLeft = g.parentElement.scrollWidth;
-  if (!reduce) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { g.classList.add('animate'); io.disconnect(); } }), {threshold:.2}); io.observe(g); }
-  // lanes
-  document.querySelectorAll('.lane-btn').forEach(b => b.addEventListener('click', () => {
-    b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
-    const on = new Set([...document.querySelectorAll('.lane-btn[aria-pressed="true"]')].map(x => x.dataset.lane));
-    g.querySelectorAll('.g-row[data-g]').forEach(r => r.classList.toggle('dim', !on.has(r.dataset.g)));
-  }));
-  // tooltips
-  const tip = document.getElementById('tip');
-  const show = (el, x, y) => { const [t,d,s] = el.dataset.tip.split('|'); tip.innerHTML = `<b>${t}</b><span>${d}</span><div>${s}</div>`; tip.classList.add('on');
-    const w = tip.offsetWidth; tip.style.left = Math.min(innerWidth - w - 12, Math.max(12, x - w/2)) + 'px'; tip.style.top = (y - tip.offsetHeight - 14) + 'px'; };
-  g.addEventListener('mousemove', e => { const el = e.target.closest('[data-tip]'); el ? show(el, e.clientX, e.clientY) : tip.classList.remove('on'); });
-  g.addEventListener('mouseleave', () => tip.classList.remove('on'));
-  g.addEventListener('focusin', e => { const el = e.target.closest('[data-tip]'); if (el) { const r = el.getBoundingClientRect(); show(el, r.left + r.width/2, r.top); } });
-  g.addEventListener('focusout', () => tip.classList.remove('on'));
 })();
 
 /* ---------- Count-up ---------- */
@@ -959,8 +1236,9 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       ['SW05_sawary_masterplan_render','Villas masterplan (developer render)'],['SW06_sawary_tower_render','Residential tower (developer render)'],['SW07_sawary_night_render','Buildings zone at night (developer render)'],['SW08_sawary_courtyard_render','Buildings courtyard (developer render)']]},
   ];
   const grid = document.getElementById('projGrid');
+  const PID = ['p-schools','p-asala','p-halls','p-hsr','p-sawary'];
   const max = {budget: Math.max(...P.filter(p=>p.budget).map(p=>p.budget)), acts: Math.max(...P.filter(p=>!p.pending).map(p=>p.acts))};
-  P.forEach(p => grid.insertAdjacentHTML('beforeend', `<article class="proj${p.pending?' pending':''}" style="--c:${p.c}">
+  P.forEach((p, n) => grid.insertAdjacentHTML('beforeend', `<article class="proj${p.pending?' pending':''}" id="${PID[n]||''}" style="--c:${p.c}">
     <div class="kind">${p.kind}</div><h3>${p.name}</h3><div class="loc">${p.loc}</div>
     ${p.pending ? `<p class="pending-note">Budget, activity count and P6 snapshots to be added.</p>` :
     `<div class="meter"><div class="row"><b data-v-budget="${p.budget?(p.blabel||p.cur+' '+p.budget.toFixed(1)+' M'):'Not disclosed'}" data-v-acts="${p.actsLabel||(p.approx?'≈ ':'')+p.acts.toLocaleString('en-US')}">${p.budget?(p.blabel||p.cur+' '+p.budget.toFixed(1)+' M'):'Not disclosed'}</b><span class="muted lbl">budget</span></div>
@@ -1021,6 +1299,180 @@ if (reduce) { const cv = document.getElementById('cineVid'); cv.removeAttribute(
 /* ---------- Reveal ---------- */
 (() => { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.08});
   document.querySelectorAll('.reveal').forEach(el => io.observe(el)); })();
+
+/* ---------- Theme: follows the device until the visitor chooses ---------- */
+(() => {
+  const root = document.documentElement, KEY = 'ms-theme', btns = [...document.querySelectorAll('[data-theme-toggle]')];
+  const label = () => btns.forEach(b => b.setAttribute('aria-label', root.dataset.theme === 'dark' ? b.dataset.light : b.dataset.dark));
+  const apply = (t, save) => { root.dataset.theme = t; if (save) { try { localStorage.setItem(KEY, t); } catch (e) {} } label(); };
+  btns.forEach(b => b.addEventListener('click', () => { const t = root.dataset.theme === 'dark' ? 'light' : 'dark'; apply(t, true); track('theme/' + t); }));
+  const mq = matchMedia('(prefers-color-scheme: dark)');
+  const follow = e => { let saved = null; try { saved = localStorage.getItem(KEY); } catch (_) {} if (!saved) apply(e.matches ? 'dark' : 'light'); };
+  mq.addEventListener ? mq.addEventListener('change', follow) : mq.addListener(follow);
+  label();
+})();
+
+/* ---------- Mobile menu ---------- */
+(() => {
+  const hdr = document.getElementById('hdr'), btn = hdr.querySelector('.menu-btn'), nav = document.getElementById('mnav');
+  if (!btn || !nav) return;
+  const set = o => { btn.setAttribute('aria-expanded', o); btn.setAttribute('aria-label', o ? btn.dataset.close : btn.dataset.open); nav.hidden = !o; hdr.classList.toggle('menu-open', o); };
+  btn.addEventListener('click', () => set(nav.hidden));
+  nav.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !nav.hidden) { set(false); btn.focus(); } });
+  document.addEventListener('click', e => { if (!nav.hidden && !hdr.contains(e.target)) set(false); });
+  const wide = matchMedia('(min-width:1200px)'), close = e => { if (e.matches) set(false); };
+  wide.addEventListener ? wide.addEventListener('change', close) : wide.addListener(close);
+  // highlight the current section in the mobile list too
+  const links = [...nav.querySelectorAll('.mlink')], secs = links.map(a => document.querySelector(a.getAttribute('href')));
+  addEventListener('scroll', () => { let cur = -1; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < 120) cur = i; });
+    links.forEach((a, i) => a.classList.toggle('active', i === cur)); }, {passive: true});
+})();
+
+/* ---------- Language switch keeps the section you are reading ---------- */
+document.querySelectorAll('[data-lang-switch]').forEach(a => a.addEventListener('click', () => {
+  a.href = a.getAttribute('href').split('#')[0] + location.hash; track('lang/' + a.getAttribute('hreflang'));
+}));
+
+/* ---------- Career critical path (hero) ---------- */
+(() => {
+  const svg = document.getElementById('cpSvg'), dataEl = document.getElementById('cpData');
+  if (!svg || !dataEl) return;
+  const D = JSON.parse(dataEl.textContent), RTL = document.documentElement.dir === 'rtl', W = 1200;
+  const NS = 'http://www.w3.org/2000/svg', X = x => RTL ? W - x : x;
+  const el = (n, a = {}, p = svg) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+  const byId = Object.fromEntries(D.nodes.map(n => [n.id, n]));
+  const BW = 136, BH = 58, MS = 30;
+  const defs = el('defs');
+  [['cpA', '#F43F5E'], ['cpG', '#4D6390'], ['cpS', '#7F95BD']].forEach(([id, c]) => {
+    const m = el('marker', {id, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse'}, defs);
+    el('path', {d: 'M0,0 L10,5 L0,10 z', fill: c}, m); });
+  // data date line
+  const ddx = X(D.dd.x);
+  el('line', {x1: ddx, y1: 18, x2: ddx, y2: 312, stroke: '#F59E0B', 'stroke-width': 1.5, 'stroke-dasharray': '5 5', opacity: .75});
+  el('text', {x: ddx, y: 14, 'text-anchor': 'middle', fill: '#FBBF24', 'font-size': 11.5, 'font-weight': 700}).textContent = D.dd.label;
+  // edges
+  const edgeG = el('g'), nodeG = el('g');
+  const box = n => ({l: X(n.x) - (n.k === 'ms' ? MS : BW / 2), r: X(n.x) + (n.k === 'ms' ? MS : BW / 2), t: n.y - (n.k === 'ms' ? MS : BH / 2), b: n.y + (n.k === 'ms' ? MS : BH / 2), cx: X(n.x), cy: n.y});
+  const critEdges = [];
+  for (let i = 1; i < D.crit.length; i++) {
+    const a = box(byId[D.crit[i - 1]]), b = box(byId[D.crit[i]]);
+    const x1 = RTL ? a.l : a.r, x2 = RTL ? b.r + 2 : b.l - 2;
+    const len = Math.abs(x2 - x1);
+    critEdges.push(el('line', {class: 'cp-edge', x1, y1: a.cy, x2, y2: b.cy, stroke: '#2C3F68', 'stroke-width': 2, 'marker-end': 'url(#cpG)', 'stroke-dasharray': len, 'stroke-dashoffset': 0}, edgeG));
+  }
+  const supEdges = D.links.map(([s, t]) => {
+    const a = box(byId[s]), b = box(byId[t]), up = a.cy > b.cy;
+    const x2 = b.cx + (a.cx < b.cx ? -24 : 24);
+    return el('line', {class: 'cp-edge', x1: a.cx, y1: up ? a.t : a.b, x2, y2: up ? b.b + 3 : b.t - 3, stroke: '#7F95BD', 'stroke-width': 1.6, 'stroke-dasharray': '5 5', 'marker-end': 'url(#cpS)', opacity: 0}, edgeG);
+  });
+  // nodes
+  const tip = document.getElementById('tip');
+  const showTip = (n, x, y) => { tip.innerHTML = `<b>${n.t}</b><span>${n.d}</span><div>${n.info}</div>`; tip.classList.add('on');
+    const w = tip.offsetWidth; tip.style.left = Math.min(innerWidth - w - 12, Math.max(12, x - w / 2)) + 'px'; tip.style.top = Math.max(8, y - tip.offsetHeight - 14) + 'px'; };
+  const nodes = {};
+  D.nodes.forEach(n => {
+    const g = el('a', {class: 'cp-node', href: n.href, 'aria-label': `${n.t}, ${n.s}. ${n.info}`}, nodeG);
+    const b = box(n);
+    let shape;
+    if (n.k === 'ms') {
+      shape = el('polygon', {points: `${b.cx},${b.t} ${b.r},${b.cy} ${b.cx},${b.b} ${b.l},${b.cy}`, fill: 'rgba(245,158,11,.08)', stroke: '#F59E0B', 'stroke-width': 1.8, 'stroke-dasharray': '5 4'}, g);
+      el('text', {x: b.cx, y: b.b + 22, 'text-anchor': 'middle', fill: '#FDE68A', 'font-size': 13.5, 'font-weight': 800}, g).textContent = n.t;
+      el('text', {x: b.cx, y: b.b + 39, 'text-anchor': 'middle', fill: '#C9A85C', 'font-size': 11.5}, g).textContent = n.s;
+    } else {
+      const sup = n.k === 'sup';
+      shape = el('rect', {x: b.l, y: b.t, width: BW, height: BH, rx: 10, fill: sup ? 'rgba(255,255,255,.02)' : 'rgba(255,255,255,.04)', stroke: sup ? '#4D6390' : '#2C3F68', 'stroke-width': 1.4, 'stroke-dasharray': sup ? '5 4' : 'none'}, g);
+      el('text', {class: 't1', x: b.cx, y: b.cy - 4, 'text-anchor': 'middle', fill: sup ? '#C7D4EA' : '#DCE6F5', 'font-size': 13.5, 'font-weight': 800}, g).textContent = n.t;
+      el('text', {class: 't2', x: b.cx, y: b.cy + 14, 'text-anchor': 'middle', fill: '#8EA3C4', 'font-size': 11.5}, g).textContent = n.s;
+    }
+    nodes[n.id] = {g, shape, n};
+    g.addEventListener('mouseenter', e => showTip(n, e.clientX, e.clientY));
+    g.addEventListener('mousemove', e => showTip(n, e.clientX, e.clientY));
+    g.addEventListener('mouseleave', () => tip.classList.remove('on'));
+    g.addEventListener('focus', () => { const r = g.getBoundingClientRect(); showTip(n, r.left + r.width / 2, r.top); });
+    g.addEventListener('blur', () => tip.classList.remove('on'));
+    g.addEventListener('click', () => track('path/' + n.id));
+  });
+  const light = (id, on) => { const o = nodes[id]; if (!o || o.n.k === 'ms') { if (o) o.shape.setAttribute('fill', on ? 'rgba(245,158,11,.22)' : 'rgba(245,158,11,.08)'); return; }
+    o.shape.setAttribute('fill', on ? 'rgba(244,63,94,.18)' : 'rgba(255,255,255,.04)'); o.shape.setAttribute('stroke', on ? '#F43F5E' : '#2C3F68');
+    o.g.querySelector('.t1').setAttribute('fill', on ? '#fff' : '#DCE6F5'); o.g.querySelector('.t2').setAttribute('fill', on ? '#FBC6D0' : '#8EA3C4'); };
+  const litEdge = (e, on) => { e.setAttribute('stroke', on ? '#F43F5E' : '#2C3F68'); e.setAttribute('stroke-width', on ? 3 : 2); e.setAttribute('marker-end', on ? 'url(#cpA)' : 'url(#cpG)'); };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timers = [];
+  const run = () => {
+    timers.forEach(clearTimeout); timers = [];
+    D.crit.forEach(id => light(id, false)); critEdges.forEach(e => { litEdge(e, false); }); supEdges.forEach(e => e.setAttribute('opacity', 0));
+    if (reduce) { D.crit.forEach(id => light(id, true)); critEdges.forEach(e => litEdge(e, true)); supEdges.forEach(e => e.setAttribute('opacity', .9)); return; }
+    D.crit.forEach((id, i) => timers.push(setTimeout(() => {
+      if (i > 0) { const e = critEdges[i - 1], len = e.getAttribute('stroke-dasharray'); e.style.transition = 'none'; e.setAttribute('stroke-dashoffset', len); litEdge(e, true);
+        requestAnimationFrame(() => { e.style.transition = ''; e.setAttribute('stroke-dashoffset', 0); }); }
+      timers.push(setTimeout(() => light(id, true), i > 0 ? 260 : 0));
+    }, i * 420)));
+    timers.push(setTimeout(() => supEdges.forEach(e => e.setAttribute('opacity', .9)), D.crit.length * 420 + 200));
+  };
+  document.getElementById('cpReplay').addEventListener('click', () => { run(); track('path/replay'); });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { setTimeout(run, 300); io.disconnect(); } }), {threshold: .25});
+  io.observe(svg);
+  // each label gets its own direction: Arabic reads right to left, English labels keep their order
+  svg.querySelectorAll('text').forEach(t => t.setAttribute('direction', /[\u0600-\u06FF]/.test(t.textContent) ? 'rtl' : 'ltr'));
+  const sc = svg.parentElement; if (RTL) sc.scrollLeft = 0;
+})();
+
+/* ---------- Project map ---------- */
+(() => {
+  const root = document.getElementById('pmap'), dataEl = document.getElementById('pmData');
+  if (!root || !dataEl) return;
+  const D = JSON.parse(dataEl.textContent), NS = 'http://www.w3.org/2000/svg';
+  const pinsG = document.getElementById('pmPins'), panel = document.getElementById('pmPanel');
+  const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+  let selected = null, filter = 'all';
+  const summary = () => { panel.innerHTML = `<h3>${D.sum.t}</h3><p class="pm-sub">${D.sum.s}</p><p class="pm-hint"><i></i>${D.sum.hint}</p>`; };
+  const show = s => {
+    panel.innerHTML = `<h3>${s.name}</h3><p class="pm-sub">${D.countries[s.f]}</p><ul class="pm-list">${s.items.map(it =>
+      `<li style="--c:${it.c}"><i></i><div><b>${it.t}</b><span>${it.s}</span><a href="${it.href}" data-go>${it.href === '#earlier' ? D.viewEarlier : D.view}</a></div></li>`).join('')}</ul>`;
+  };
+  const pins = D.sites.map(s => {
+    const g = el('g', {class: 'pm-pin', tabindex: 0, role: 'button', 'aria-label': s.name, 'data-f': s.f}, pinsG);
+    el('circle', {class: 'halo', cx: s.x, cy: s.y, r: 7, fill: s.c}, g);
+    el('circle', {class: 'ring', cx: s.x, cy: s.y, r: 12}, g);
+    el('circle', {class: 'core', cx: s.x, cy: s.y, r: 7.5, fill: s.c}, g);
+    const t = el('text', {x: s.x + (s.lab === 'l' ? -14 : 14), y: s.y + 4.5, 'text-anchor': s.lab === 'l' ? 'end' : 'start'}, g); t.textContent = s.name;
+    const pick = () => { selected = s.id; pins.forEach(p => p.g.classList.toggle('on', p.s.id === s.id)); show(s); track('map/' + s.id); };
+    g.addEventListener('click', pick);
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+    g.addEventListener('mouseenter', () => { if (!selected) show(s); });
+    g.addEventListener('mouseleave', () => { if (!selected) summary(); });
+    return {g, s};
+  });
+  root.querySelectorAll('.pmap-chips button').forEach(b => b.addEventListener('click', () => {
+    filter = b.dataset.f; root.querySelectorAll('.pmap-chips button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    pins.forEach(p => p.g.classList.toggle('off', filter !== 'all' && p.s.f !== filter));
+    if (selected && filter !== 'all' && D.sites.find(x => x.id === selected).f !== filter) { selected = null; pins.forEach(p => p.g.classList.remove('on')); summary(); }
+  }));
+  panel.addEventListener('click', e => { const a = e.target.closest('a[data-go]'); if (!a) return; e.preventDefault();
+    const t = document.querySelector(a.getAttribute('href')); if (!t) return;
+    t.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'});
+    t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); });
+  // labels are positioned for left-to-right anchoring on both language pages
+  root.querySelectorAll('svg text').forEach(t => t.setAttribute('direction', 'ltr'));
+  summary();
+})();
+
+/* ---------- Turnaround before / after ---------- */
+document.querySelectorAll('[data-ba]').forEach(ba => {
+  const btns = [...ba.querySelectorAll('.ba-switch button')], parts = m => ba.querySelectorAll(`.ba-steps.${m}, .ba-cap.${m}`);
+  const set = (m, user) => {
+    btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m));
+    ['before', 'after'].forEach(k => parts(k).forEach(p => { p.hidden = k !== m; p.classList.remove('show'); }));
+    ba.querySelectorAll('.ba-row').forEach(r => r.classList.toggle('dim', r.dataset.row !== m));
+    requestAnimationFrame(() => requestAnimationFrame(() => ba.querySelector(`.ba-steps.${m}`).classList.add('show')));
+    if (user) track('turnaround/' + m);
+  };
+  btns.forEach(b => b.addEventListener('click', () => set(b.dataset.mode, true)));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) {
+    ba.querySelectorAll('.ba-fill').forEach(f => f.style.width = f.dataset.w + '%'); ba.querySelector('.ba-steps:not([hidden])').classList.add('show'); io.disconnect(); } }), {threshold: .3});
+  io.observe(ba);
+});
 </script>
 </body>
 </html>
