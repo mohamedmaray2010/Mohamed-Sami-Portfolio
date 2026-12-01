@@ -409,7 +409,7 @@ dialog.vid video{width:100%;border-radius:12px}
       <div class="pgroup"><span class="plabel">Owners and authorities</span><div class="plogos">
         <img src="assets/logos/tbc.webp" alt="Tatweer Buildings Company (TBC)" loading="lazy"><img src="assets/logos/nhc.webp" alt="National Housing Company (NHC)" loading="lazy"><img src="assets/logos/garblt.webp" alt="General Authority for Roads and Bridges, Egypt" loading="lazy"></div></div>
       <div class="pgroup"><span class="plabel">Consultants</span><div class="plogos">
-        <img src="assets/logos/samaa.webp" alt="SAMAA Engineering Consultancy" loading="lazy"><img src="assets/logos/beeah.webp" alt="BEEAH Planners, Architects &amp; Engineers" loading="lazy"></div></div>
+        <img src="assets/logos/samaa.webp" alt="SAMAA Engineering Consultancy" loading="lazy"><img src="assets/logos/beeah.webp" alt="BEEAH Planners, Architects &amp; Engineers" loading="lazy"><img src="assets/logos/systra.webp" alt="SYSTRA" loading="lazy"></div></div>
       <div class="pgroup"><span class="plabel">Contractors</span><div class="plogos">
         <img src="assets/logos/acc.webp" alt="Alexandria Construction Company (ACC)" loading="lazy"></div></div>
     </div>
@@ -934,7 +934,9 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     {name:'64 Sports Halls',kind:'Sports facilities · 31 Central + 33 Western',loc:'Riyadh, Qassim, Madinah, Jeddah, Makkah, Al-Qunfudhah · TBC',c:'#14B8A6',budget:100,blabel:'SAR 100 M+',cur:'SAR',acts:18481,dl:[['Period','Sep 2025 – Mar 2026 (baselines)'],['Budget note','Central halls increased by variation order'],['Consultants','SAMAA (Central), BEEAH (Jeddah)'],['My role','Baselines, VO revision, as-built schedules, EOT claims']],gallery:[
       ['S01_hall_exterior_a','Completed hall, Central region (drone survey, Jan 2026)'],['S02_hall_exterior_b','Completed hall exterior'],['S03_hall_interior_spacetruss','Hall interior with space-truss roof'],['S04_hall_interior_court','Court flooring in progress'],
       ['S05_3d_model_mph600','3D model, MPH600 hall'],['S06_3d_model_mph400','3D model, MPH400 hall'],['S07_3d_model_mph300','3D model, MPH300 hall'],['S08_p6_summary_31_halls_revised','P6 summary: 31 Central halls after VO']]},
-    {name:'High Speed Rail',kind:'Rail infrastructure · viaduct works',loc:'Egypt · EDECS',c:'#F43F5E',budget:null,cur:'',acts:3000,approx:true,dl:[['Period','Nov 2024 – Apr 2025'],['My role','Senior Planning Engineer, P6 schedule and reporting']]},
+    {name:'High Speed Rail',kind:'Rail infrastructure · viaduct works',loc:'Egypt · EDECS',c:'#F43F5E',budget:null,cur:'',acts:3000,approx:true,dl:[['Period','Nov 2024 – Apr 2025'],['Consultant','SYSTRA'],['My role','Senior Planning Engineer, P6 schedule and reporting']],galLabel:'site photos',gallery:[
+      ['R01_hsr_pier_line','Pier line along the viaduct alignment'],['R02_hsr_girder_erection','Precast girder erection with crawler cranes'],['R03_hsr_completed_spans','Completed viaduct spans'],['R04_hsr_aerial_viaduct','Aerial view of the completed viaduct'],
+      ['R05_hsr_span_erection','Span erection between piers'],['R06_hsr_deck_parapet','Deck works with parapet reinforcement']]},
   ];
   const grid = document.getElementById('projGrid');
   const max = {budget: Math.max(...P.filter(p=>p.budget).map(p=>p.budget)), acts: Math.max(...P.filter(p=>!p.pending).map(p=>p.acts))};
@@ -944,7 +946,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     `<div class="meter"><div class="row"><b data-v-budget="${p.budget?(p.blabel||p.cur+' '+p.budget.toFixed(1)+' M'):'Not disclosed'}" data-v-acts="${p.approx?'≈ ':''}${p.acts.toLocaleString('en-US')}">${p.budget?(p.blabel||p.cur+' '+p.budget.toFixed(1)+' M'):'Not disclosed'}</b><span class="muted lbl">budget</span></div>
       <div class="track"><div class="fill" data-budget="${p.budget?p.budget/max.budget*100:0}" data-acts="${p.acts/max.acts*100}"></div></div></div>
     <dl>${p.dl.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>
-    ${p.gallery ? `<div class="mini" data-gallery>${p.gallery.map(([f,c],i)=>`<button class="shot" data-src="assets/img/${f}.webp"${i>3?' hidden':''}><img loading="lazy" src="assets/img/${f}_t.webp" alt=""><span>${c}</span></button>`).join('')}</div><button class="linkbtn more-photos" type="button">View all ${p.gallery.length} photos and P6 snapshots</button>` : ''}`}</article>`));
+    ${p.gallery ? `<div class="mini" data-gallery>${p.gallery.map(([f,c],i)=>`<button class="shot" data-src="assets/img/${f}.webp"${i>3?' hidden':''}><img loading="lazy" src="assets/img/${f}_t.webp" alt=""><span>${c}</span></button>`).join('')}</div><button class="linkbtn more-photos" type="button">View all ${p.gallery.length} ${p.galLabel||'photos and P6 snapshots'}</button>` : ''}`}</article>`));
   grid.querySelectorAll('.more-photos').forEach(b => b.addEventListener('click', () => b.previousElementSibling.querySelector('.shot').click()));
   const set = m => { document.querySelectorAll('.metric-switch button').forEach(b => b.setAttribute('aria-pressed', b.dataset.metric === m));
     grid.querySelectorAll('.proj:not(.pending)').forEach(c => { const b = c.querySelector('b'); b.textContent = b.dataset['v' + (m==='budget'?'Budget':'Acts')];
