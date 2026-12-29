@@ -4,12 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0F3D36">
 <script>(function(){var t;try{t=localStorage.getItem("ms-theme")}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})();</script>
 <link rel="alternate" hreflang="en" href="../index.html">
 <link rel="alternate" hreflang="ar" href="index.html">
 <title>محمد سامي – ملف الأعمال الهندسية والابتكار الرقمي</title>
 <meta name="description" content="مهندس تخطيط وضبط مشاريع أول. برامج Primavera P6 والأنظمة المبنية بالذكاء الاصطناعي التي تضبطها.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='7' width='18' height='5' rx='2' fill='%233B82F6'/%3E%3Crect x='9' y='15' width='20' height='5' rx='2' fill='%2322C55E'/%3E%3Crect x='6' y='23' width='12' height='5' rx='2' fill='%23F59E0B'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mohamedmaray2010.github.io/Mohamed-Sami-Portfolio/ar/">
+<meta property="og:title" content="Mohamed Sami – Engineering &amp; Digital Innovation Portfolio">
+<meta property="og:description" content="مهندس تخطيط وضبط مشاريع أول. برامج Primavera P6 والأنظمة المبنية بالذكاء الاصطناعي التي تضبطها.">
+<meta property="og:image" content="https://mohamedmaray2010.github.io/Mohamed-Sami-Portfolio/assets/img/share-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='7' width='18' height='5' rx='2' fill='%231F7F6B'/%3E%3Crect x='9' y='15' width='20' height='5' rx='2' fill='%23F2B33D'/%3E%3Crect x='6' y='23' width='12' height='5' rx='2' fill='%23EF6A5B'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:"Archivo";src:url("../assets/fonts/archivo-var.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 :root{
@@ -553,6 +562,120 @@ nav.main a{padding:7px 10px}
 [dir="rtl"] .cp-scroll{direction:rtl}
 [dir="rtl"] .pm-label{letter-spacing:0}
 [dir="rtl"] .pm-sea{font-style:normal}
+
+/* ===== Evergreen restyle (29 Dec 2026) =====
+   One field colour (evergreen), one accent (marigold). Red means critical path or delay, nothing else.
+   Surfaces are flat with hairlines; the strip under the header is the page drawn as a schedule. */
+:root{
+  --night:#0F3D36;--night-2:#0B302A;--night-line:#2A5B52;--on-night:#C3D8D2;
+  --paper:#F2F5F3;--surface:#FFFFFF;--ink:#14241F;--ink-2:#51635D;--line:#D8E0DC;
+  --blue:#176B5A;--green:#2E9275;--amber:#F2B33D;--coral:#E0523F;--violet:#8472B8;--teal:#4E8FB0;--sky:#8CBFB1;
+  --blue-50:#E3EFEB;--green-50:#E3F1EB;--amber-50:#FBF1DA;--violet-50:#EEEBF6;--teal-50:#E5EFF4;--coral-50:#FBEAE6;
+  --dot:#BFCDC7;--r-sm:4px;--r-md:6px;--r-lg:10px}
+::selection{background:var(--amber);color:#14241F}
+/* hero */
+.hero{background:var(--night);padding:128px 0 72px}
+.hero::before{content:none}
+.hero-grid{gap:clamp(28px,4vw,64px)}
+.hero h1{font-size:clamp(2.4rem,1.5rem + 3.3vw,4.35rem);font-weight:780;line-height:1.04}
+.hero .role,.imp span,.cp-legend{color:var(--on-night)}
+.hero .role{text-wrap:balance}
+.hero .story{color:#E4EFEC}
+.portrait-frame{padding:0;border-radius:var(--r-lg);background:none;box-shadow:none;overflow:hidden}
+.portrait{width:clamp(200px,23vw,312px);border-radius:var(--r-lg);object-position:50% 0}
+@media (max-width:720px){.portrait{width:clamp(170px,50vw,220px)}}
+.btn,.top .btn{border-radius:var(--r-md)}
+.btn:hover{transform:none}
+.btn.glow,.btn.glow:hover{background:var(--amber);border-color:var(--amber);color:#14241F;box-shadow:none}
+.btn.glow:hover{background:#FFC75A;border-color:#FFC75A}
+.btn.ghost-l{border-color:rgba(255,255,255,.45)}
+.btn.ghost-l:hover{border-color:#fff}
+.creds{gap:6px 18px}
+.cred{background:none;border:0;border-radius:0;padding:0;color:#fff}
+.cred + .cred{border-inline-start:1px solid rgba(255,255,255,.35);padding-inline-start:18px}
+/* career network and the figures under it read as one sheet */
+.cpath{background:var(--night-2);border-color:var(--night-line);backdrop-filter:none;box-shadow:none;border-radius:var(--r-lg) var(--r-lg) 0 0}
+.cp-legend i{border-top-color:#EF6A5B}.cp-legend i.dash{border-top-color:#8DB3AA}
+.cp-replay{border-radius:var(--r-md);color:#fff;border-color:rgba(255,255,255,.35)}
+.cp-replay:hover{border-color:#fff}
+.cp-hint{color:#A3C2BA}
+.impact{gap:0;margin-top:0;border:1px solid var(--night-line);border-top:0;border-radius:0 0 var(--r-lg) var(--r-lg);overflow:hidden;background:var(--night-line);gap:1px}
+.impact .imp{background:var(--night);border:0;border-radius:0;padding:24px 22px 20px}
+.imp::before{content:none}
+.evt-row .imp,.evt-row .imp:hover{background:none;border:0;padding:0;transform:none}
+.impact .imp:hover{background:var(--night-2);transform:none}
+.imp b{font-weight:760}
+.imp em,.imp:hover em{color:var(--amber)}
+/* header */
+nav.main a,.tool{color:#D5E4DF}
+nav.main a{border-radius:var(--r-md)}
+.tool{border-radius:var(--r-md);border-color:rgba(255,255,255,.28)}
+header.top.solid{background:rgba(255,255,255,.94);backdrop-filter:blur(10px)}
+header:is(.solid,.menu-open) nav.main a.active{background:var(--blue-50);color:var(--blue)}
+.menu-btn{border-radius:var(--r-md)}
+header:is(.solid,.menu-open) .brand svg rect:first-child{fill:#1F7F6B}
+/* schedule strip: one bar per section, as long as the section; the marker is the data date */
+.progress{display:none}
+.pstrip{position:absolute;inset-inline:0;bottom:-5px;height:5px;display:flex;gap:2px;opacity:0;transition:opacity .25s;pointer-events:none}
+header.solid .pstrip{opacity:1}
+.pstrip i{flex:var(--w) 0 0;background:var(--line);position:relative;overflow:hidden}
+.pstrip i::after{content:"";position:absolute;inset:0;background:var(--blue);transform:scaleX(var(--p,0));transform-origin:left}
+[dir="rtl"] .pstrip i::after{transform-origin:right}
+.pstrip b{position:absolute;top:-4px;width:2px;height:13px;background:var(--coral);inset-inline-start:var(--x,0)}
+/* sections and surfaces */
+.sec-intro{border-top:1px solid var(--ink);padding-top:22px;align-items:start}
+.sec-intro h2::before{content:none}
+.sec-intro p{padding-top:.5em}
+h2{font-weight:760}h3{font-weight:740}
+.proj,.case,.ai-detail,.earlier,.cap,.cert,.pmap,[data-theme="dark"] :is(.proj,.case,.ai-detail,.earlier,.cap,.pmap){box-shadow:none}
+.proj::after{content:none}
+.proj .kind::before{content:"";display:inline-block;width:22px;height:8px;border-radius:2px;background:var(--c);margin-inline-end:9px}
+.tagline i{border-radius:2px}
+.cap li::before{background:var(--blue)}
+.case-head{border-top:0}
+.cert-shots .shot{border-top:1px solid var(--line)}
+.principle{border-top:1px solid var(--ink)}
+.meter .track,.meter .fill,.ba-track,.ba-fill{border-radius:2px}
+.meter .track,.month .bar{background:#E3EAE6}
+.month .bar,.month .bar i{border-radius:4px}
+.month[aria-selected="true"] .bar{transform:none}
+.ai{background:#E6EDE9}
+.ai-detail .when{color:var(--ink)}
+:is(.metric-switch,.ba-switch){border-radius:8px}
+:is(.metric-switch button,.ba-switch button,.pmap-chips button,.linkbtn,.media .badge){border-radius:5px}
+:is(.tag,.chip,.cert-shots .shot em){border-radius:4px}
+.shot:hover{transform:none}
+.ba{background:var(--c50)}
+.flow{background:var(--green-50)}
+.earlier th,.evt-row.head,.tablist,.step-view{background:#F6F8F7}
+.cert-shots .shot img,.cert-shots .shot em,.steps button::before{background:#EDF2EF}
+.record b,.evt-row .imp{color:#B23A29}
+.media,.media video{background:#0B302A}
+.role-item::before{border-radius:2px}
+dialog.lb::backdrop,dialog.vid::backdrop{background:rgba(8,28,24,.92)}
+/* contact closes the page on the same field the hero opened with */
+.contact{background:var(--night);box-shadow:none}
+.contact p{color:var(--on-night)}
+.contact a:not(.btn){text-decoration-color:var(--amber);text-underline-offset:4px}
+/* dark mode */
+[data-theme="dark"]{--night:#0F3D36;--night-2:#0B302A;--paper:#0D1614;--surface:#14211E;--ink:#E8F0ED;--ink-2:#A3B7B0;--line:#2A3B36;
+  --blue:#6CC2AE;--coral:#F07A69;--blue-50:#17332D;--green-50:#15322A;--amber-50:#33290F;--violet-50:#272238;--teal-50:#172C36;--coral-50:#3A1E19;--dot:#33483F;--inv-ink:#0D1614}
+[data-theme="dark"] header.top.solid{background:rgba(13,22,20,.94)}
+[data-theme="dark"] header:is(.solid,.menu-open) nav.main a.active{color:var(--blue)}
+[data-theme="dark"] header:is(.solid,.menu-open) .top-cta,[data-theme="dark"] .metric-switch button[aria-pressed="true"],[data-theme="dark"] .btn.solid{color:#0D1614}
+[data-theme="dark"] .ai{background:#111D1A}
+[data-theme="dark"] :is(.month .bar,.meter .track,.steps button::before,.cert-shots .shot img,.cert-shots .shot em){background:#22332E}
+[data-theme="dark"] .month[aria-selected="true"] .bar{background:#E8F0ED}
+[data-theme="dark"] .steps button::before{background:#22332E}
+[data-theme="dark"] .steps button[aria-selected="true"]::before{background:var(--c);color:#0D1614}
+[data-theme="dark"] :is(.earlier th,.evt-row.head,.tablist,.step-view){background:#182723}
+[data-theme="dark"] .flow{background:var(--green-50)}
+[data-theme="dark"] .flow-box{border-color:var(--ink-2)}
+[data-theme="dark"] :is(.record b,.evt-row .imp){color:#F6978A}
+[data-theme="dark"] .tip{background:#E8F0ED;color:#14241F}
+[data-theme="dark"] .tip span{color:#51635D}
+[data-theme="dark"] .lb-btn{color:#14241F}
+[dir="rtl"] .hero h1{line-height:1.24}
 </style>
 </head>
 <body>
@@ -561,7 +684,7 @@ nav.main a{padding:7px 10px}
 <header class="top" id="hdr">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="محمد سامي، الصفحة الرئيسية">
-      <svg width="26" height="22" viewBox="0 0 26 22" aria-hidden="true"><rect x="0" y="1" width="15" height="5" rx="2" fill="#3B82F6"/><rect x="6" y="8.5" width="20" height="5" rx="2" fill="#22C55E"/><rect x="3" y="16" width="11" height="5" rx="2" fill="#F59E0B"/></svg>
+      <svg width="26" height="22" viewBox="0 0 26 22" aria-hidden="true"><rect x="0" y="1" width="15" height="5" rx="2" fill="#8CBFB1"/><rect x="6" y="8.5" width="20" height="5" rx="2" fill="#F2B33D"/><rect x="3" y="16" width="11" height="5" rx="2" fill="#EF6A5B"/></svg>
       محمد سامي
     </a>
     <nav class="main" aria-label="أقسام الموقع">
@@ -581,6 +704,7 @@ nav.main a{padding:7px 10px}
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" data-open="فتح القائمة" data-close="إغلاق القائمة" aria-label="فتح القائمة"><span></span><span></span><span></span></button>
   </div>
   <div class="progress" id="progress"></div>
+  <div class="pstrip" id="pstrip" aria-hidden="true"></div>
   <nav class="mnav" id="mnav" aria-label="أقسام الموقع للجوال" hidden>
     <a class="mlink" href="#projects">المشاريع <small>01</small></a>
     <a class="mlink" href="#experience">الخبرات <small>02</small></a>
@@ -704,25 +828,25 @@ nav.main a{padding:7px 10px}
 "view":"عرض المشروع ←","viewEarlier":"البرامج السابقة ←",
 "countries":{"KSA":"المملكة العربية السعودية","EG":"مصر"},
 "sites":[
-{"id":"riyadh","x":530,"y":195,"lab":"r","f":"KSA","c":"#3B82F6","name":"الرياض","items":[
- {"t":"32 مدرسة بالمنطقة الوسطى","s":"74,261 نشاطاً على P6 · ضبط أسبوعي و4D وتقارير","c":"#3B82F6","href":"#p-schools"},
- {"t":"مدارس الأصالة التقليدية التسع","s":"9 جداول محمّلة بالتكلفة · 20,374 نشاطاً","c":"#F59E0B","href":"#p-asala"},
- {"t":"64 صالة رياضية","s":"صالات المنطقة الوسطى · الاستشاري سماء","c":"#14B8A6","href":"#p-halls"}]},
-{"id":"qassim","x":465,"y":153,"lab":"l","f":"KSA","c":"#14B8A6","name":"القصيم","items":[
- {"t":"64 صالة رياضية","s":"صالات المنطقة الوسطى · جداول أساسية ومراجعة أوامر التغيير ومطالبات التمديد","c":"#14B8A6","href":"#p-halls"}]},
-{"id":"madinah","x":361,"y":201,"lab":"l","f":"KSA","c":"#14B8A6","name":"المدينة المنورة","items":[
- {"t":"64 صالة رياضية","s":"صالات المنطقة الغربية · جداول أساسية وجداول التنفيذ الفعلي","c":"#14B8A6","href":"#p-halls"}]},
-{"id":"jeddah","x":359,"y":279,"lab":"l","f":"KSA","c":"#14B8A6","name":"جدة ومكة المكرمة","items":[
- {"t":"64 صالة رياضية","s":"صالات المنطقة الغربية · الاستشاري البيئة (جدة)","c":"#14B8A6","href":"#p-halls"}]},
-{"id":"qunfudhah","x":396,"y":340,"lab":"r","f":"KSA","c":"#14B8A6","name":"القنفذة","items":[
- {"t":"64 صالة رياضية","s":"صالات المنطقة الغربية · جداول أساسية وجداول التنفيذ الفعلي","c":"#14B8A6","href":"#p-halls"}]},
-{"id":"alex","x":131,"y":26,"lab":"r","f":"EG","c":"#8B5CF6","name":"الإسكندرية الجديدة","items":[
- {"t":"فلل وعمارات سواري","s":"10 عمارات و156 فيلا · مجموعة طلعت مصطفى","c":"#8B5CF6","href":"#p-sawary"}]},
+{"id":"riyadh","x":530,"y":195,"lab":"r","f":"KSA","c":"#1F7F6B","name":"الرياض","items":[
+ {"t":"32 مدرسة بالمنطقة الوسطى","s":"74,261 نشاطاً على P6 · ضبط أسبوعي و4D وتقارير","c":"#1F7F6B","href":"#p-schools"},
+ {"t":"مدارس الأصالة التقليدية التسع","s":"9 جداول محمّلة بالتكلفة · 20,374 نشاطاً","c":"#F2B33D","href":"#p-asala"},
+ {"t":"64 صالة رياضية","s":"صالات المنطقة الوسطى · الاستشاري سماء","c":"#4E8FB0","href":"#p-halls"}]},
+{"id":"qassim","x":465,"y":153,"lab":"l","f":"KSA","c":"#4E8FB0","name":"القصيم","items":[
+ {"t":"64 صالة رياضية","s":"صالات المنطقة الوسطى · جداول أساسية ومراجعة أوامر التغيير ومطالبات التمديد","c":"#4E8FB0","href":"#p-halls"}]},
+{"id":"madinah","x":361,"y":201,"lab":"l","f":"KSA","c":"#4E8FB0","name":"المدينة المنورة","items":[
+ {"t":"64 صالة رياضية","s":"صالات المنطقة الغربية · جداول أساسية وجداول التنفيذ الفعلي","c":"#4E8FB0","href":"#p-halls"}]},
+{"id":"jeddah","x":359,"y":279,"lab":"l","f":"KSA","c":"#4E8FB0","name":"جدة ومكة المكرمة","items":[
+ {"t":"64 صالة رياضية","s":"صالات المنطقة الغربية · الاستشاري البيئة (جدة)","c":"#4E8FB0","href":"#p-halls"}]},
+{"id":"qunfudhah","x":396,"y":340,"lab":"r","f":"KSA","c":"#4E8FB0","name":"القنفذة","items":[
+ {"t":"64 صالة رياضية","s":"صالات المنطقة الغربية · جداول أساسية وجداول التنفيذ الفعلي","c":"#4E8FB0","href":"#p-halls"}]},
+{"id":"alex","x":131,"y":26,"lab":"r","f":"EG","c":"#8472B8","name":"الإسكندرية الجديدة","items":[
+ {"t":"فلل وعمارات سواري","s":"10 عمارات و156 فيلا · مجموعة طلعت مصطفى","c":"#8472B8","href":"#p-sawary"}]},
 {"id":"alamein","x":108,"y":38,"lab":"l","f":"EG","c":"#8FA3BF","name":"العلمين","items":[
  {"t":"مزارين","s":"285 فيلا · برنامج من 50,000 نشاط مع سواري","c":"#8FA3BF","href":"#earlier"},
  {"t":"مدينة العلمين الجديدة","s":"200 مبنى · جداول من 20,000 نشاط","c":"#8FA3BF","href":"#earlier"}]},
-{"id":"cairo","x":162,"y":57,"lab":"r","f":"EG","c":"#F43F5E","name":"القاهرة الكبرى","items":[
- {"t":"القطار السريع","s":"أعمال الجسور العلوية · إديكس · الاستشاري سيسترا","c":"#F43F5E","href":"#p-hsr"},
+{"id":"cairo","x":162,"y":57,"lab":"r","f":"EG","c":"#EF6A5B","name":"القاهرة الكبرى","items":[
+ {"t":"القطار السريع","s":"أعمال الجسور العلوية · إديكس · الاستشاري سيسترا","c":"#EF6A5B","href":"#p-hsr"},
  {"t":"مدينة أكتوبر جاردنز","s":"تطوير عمراني · إديكس","c":"#8FA3BF","href":"#earlier"},
  {"t":"القاهرة الجديدة","s":"مجموعة طلعت مصطفى","c":"#8FA3BF","href":"#earlier"}]}
 ]}</script>
@@ -769,7 +893,7 @@ nav.main a{padding:7px 10px}
     <div class="cert-shots" data-gallery>
         <button class="shot" type="button" style="--k:var(--blue)" data-src="../assets/img/CR01_pmp.webp"><img loading="lazy" src="../assets/img/CR01_pmp_t.webp" alt="شهادة PMP"><span><b>PMP</b><i><small class="sep"> · </small>محترف إدارة المشاريع · PMI</i><em><small class="sep"> · </small>مُنحت أبريل 2023 · سارية حتى أبريل 2029</em></span></button>
         <button class="shot" type="button" style="--k:var(--coral)" data-src="../assets/img/CR02_pmi_rmp.webp"><img loading="lazy" src="../assets/img/CR02_pmi_rmp_t.webp" alt="شهادة PMI-RMP"><span><b>PMI-RMP</b><i><small class="sep"> · </small>محترف إدارة المخاطر · PMI</i><em><small class="sep"> · </small>مُنحت أكتوبر 2023 · سارية حتى أكتوبر 2029</em></span></button>
-        <button class="shot" type="button" style="--k:var(--green)" data-src="../assets/img/CR03_pmi_sp.webp"><img loading="lazy" src="../assets/img/CR03_pmi_sp_t.webp" alt="شهادة PMI-SP"><span><b>PMI-SP</b><i><small class="sep"> · </small>محترف الجدولة · PMI</i><em><small class="sep"> · </small>مُنحت مايو 2024 · سارية حتى مايو 2027</em></span></button>
+        <button class="shot" type="button" style="--k:var(--green)" data-src="../assets/img/CR03_pmi_sp.webp"><img loading="lazy" src="../assets/img/CR03_pmi_sp_t.webp" alt="شهادة PMI-SP"><span><b>PMI-SP</b><i><small class="sep"> · </small>محترف الجدولة · PMI</i><em><small class="sep"> · </small>مُنحت مايو 2024 · سارية حتى مايو 2030</em></span></button>
         <button class="shot" type="button" style="--k:var(--amber)" data-src="../assets/img/CR04_delay_analysis_eot.webp"><img loading="lazy" src="../assets/img/CR04_delay_analysis_eot_t.webp" alt="شهادة تحليل التأخير ومطالبات التمديد"><span><b>تحليل التأخير ومطالبات التمديد</b><i><small class="sep"> · </small>Planning Force · شهادة إنجاز</i><em><small class="sep"> · </small>مايو 2024</em></span></button>
         <button class="shot" type="button" style="--k:var(--teal)" data-src="../assets/img/CR05_cost_estimation_control.webp"><img loading="lazy" src="../assets/img/CR05_cost_estimation_control_t.webp" alt="شهادة تقدير التكاليف وضبطها"><span><b>تقدير التكاليف وضبطها</b><i><small class="sep"> · </small>Planning Force · دبلوم CEC</i><em><small class="sep"> · </small>أكتوبر 2024</em></span></button>
         <button class="shot" type="button" style="--k:var(--violet)" data-src="../assets/img/CR06_autodesk_revit_structure.webp"><img loading="lazy" src="../assets/img/CR06_autodesk_revit_structure_t.webp" alt="شهادة محترف معتمد من Autodesk"><span><b>محترف معتمد من Autodesk</b><i><small class="sep"> · </small>Revit Structure · Autodesk</i><em><small class="sep"> · </small>فبراير 2018</em></span></button>
@@ -1182,6 +1306,22 @@ const track = (path, title) => { try { if (window.goatcounter && window.goatcoun
   addEventListener('scroll', onScroll, {passive: true}); onScroll();
 })();
 
+/* ---------- Schedule strip: each section is a bar as long as the section, the marker is the data date ---------- */
+(() => {
+  const strip = document.getElementById('pstrip'), secs = [...document.querySelectorAll('main > section')];
+  if (!strip || !secs.length) return;
+  strip.innerHTML = secs.map(() => '<i></i>').join('') + '<b></b>';
+  const bars = [...strip.querySelectorAll('i')], mark = strip.querySelector('b');
+  let queued = false;
+  const draw = () => { queued = false;
+    const max = document.documentElement.scrollHeight - innerHeight, p = max > 0 ? Math.min(1, scrollY / max) : 0;
+    const hs = secs.map(s => s.offsetHeight), total = hs.reduce((a, b) => a + b, 0); let done = p * total;
+    bars.forEach((b, i) => { b.style.setProperty('--w', hs[i]); b.style.setProperty('--p', Math.max(0, Math.min(1, done / hs[i]))); done -= hs[i]; });
+    mark.style.setProperty('--x', `calc(${(p * 100).toFixed(2)}% - ${(p * 2).toFixed(2)}px)`); };
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
+  addEventListener('scroll', ask, {passive: true}); addEventListener('resize', ask); draw();
+})();
+
 /* ---------- Count-up ---------- */
 (() => {
   const els = document.querySelectorAll('[data-count]');
@@ -1195,7 +1335,7 @@ const track = (path, title) => { try { if (window.goatcounter && window.goatcoun
 /* ---------- 2026 with AI ---------- */
 (() => {
   const M = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-  const C = {learn:'#38BDF8',build:'#22C55E',ship:'#8B5CF6'};
+  const C = {learn:'#8CBFB1',build:'#3F9C84',ship:'#F2B33D'};
   const items = {
     0:{c:C.learn,h:40,t:'بداية عام من تعلّم الذكاء الاصطناعي',d:['تعلّم هندسة أوامر الذكاء الاصطناعي والأتمتة بأداة n8n بهدف واحد: توظيفهما في عملي في التخطيط.','استكمالاً لدورة n8n للأتمتة وسير العمل (أكتوبر 2025).'],tags:['هندسة الأوامر','n8n']},
     1:{c:C.learn,h:45,t:'الذكاء الاصطناعي لإدارة المشاريع',d:['دورات الذكاء الاصطناعي التوليدي في إدارة المشاريع والتخطيط.'],tags:['دورات الذكاء الاصطناعي']},
@@ -1225,15 +1365,15 @@ const track = (path, title) => { try { if (window.goatcounter && window.goatcoun
 /* ---------- Projects ---------- */
 (() => {
   const P = [
-    {name:'32 مدرسة بالمنطقة الوسطى',kind:'تعليمي · 4 مجموعات، 187 مبنى',loc:'المنطقة الوسطى بالرياض · المالك الشركة الوطنية للإسكان عبر شركة تطوير · محور الاقتصاد',c:'#3B82F6',budget:700,blabel:'أكثر من 700 مليون ريال',cur:'SAR',acts:74261,dl:[['الفترة','يونيو 2026 – متوقع أبريل 2028'],['دوري','قائد التخطيط؛ تحديثات P6 الأسبوعية و4D والتقارير']]},
-    {name:'مدارس الأصالة التقليدية التسع',kind:'تعليمي · 9 جداول محمّلة بالتكلفة',loc:'الرياض · المالك الشركة الوطنية للإسكان عبر شركة تطوير · محور الاقتصاد',c:'#F59E0B',budget:150,blabel:'أكثر من 150 مليون ريال',cur:'SAR',acts:20374,dl:[['الفترة','يناير 2027 – يونيو 2028 (مخطط)'],['دوري','أعددت جداول P6 التسعة كاملة من جداول الربط، مع Claude']]},
-    {name:'64 صالة رياضية',kind:'منشآت رياضية · 31 بالوسطى + 33 بالغربية',loc:'الرياض، القصيم، المدينة المنورة، جدة، مكة المكرمة، القنفذة · شركة تطوير',c:'#14B8A6',budget:100,blabel:'أكثر من 100 مليون ريال',cur:'SAR',acts:18481,dl:[['الفترة','سبتمبر 2025 – مارس 2026 (الجداول الأساسية)'],['ملاحظة الميزانية','زادت صالات الوسطى بأمر تغيير'],['الاستشاريون','سماء (الوسطى)، البيئة (جدة)'],['دوري','الجداول الأساسية، ومراجعة أوامر التغيير، وجداول التنفيذ الفعلي، ومطالبات التمديد']],gallery:[
+    {name:'32 مدرسة بالمنطقة الوسطى',kind:'تعليمي · 4 مجموعات، 187 مبنى',loc:'المنطقة الوسطى بالرياض · المالك الشركة الوطنية للإسكان عبر شركة تطوير · محور الاقتصاد',c:'#1F7F6B',budget:700,blabel:'أكثر من 700 مليون ريال',cur:'SAR',acts:74261,dl:[['الفترة','يونيو 2026 – متوقع أبريل 2028'],['دوري','قائد التخطيط؛ تحديثات P6 الأسبوعية و4D والتقارير']]},
+    {name:'مدارس الأصالة التقليدية التسع',kind:'تعليمي · 9 جداول محمّلة بالتكلفة',loc:'الرياض · المالك الشركة الوطنية للإسكان عبر شركة تطوير · محور الاقتصاد',c:'#F2B33D',budget:150,blabel:'أكثر من 150 مليون ريال',cur:'SAR',acts:20374,dl:[['الفترة','يناير 2027 – يونيو 2028 (مخطط)'],['دوري','أعددت جداول P6 التسعة كاملة من جداول الربط، مع Claude']]},
+    {name:'64 صالة رياضية',kind:'منشآت رياضية · 31 بالوسطى + 33 بالغربية',loc:'الرياض، القصيم، المدينة المنورة، جدة، مكة المكرمة، القنفذة · شركة تطوير',c:'#4E8FB0',budget:100,blabel:'أكثر من 100 مليون ريال',cur:'SAR',acts:18481,dl:[['الفترة','سبتمبر 2025 – مارس 2026 (الجداول الأساسية)'],['ملاحظة الميزانية','زادت صالات الوسطى بأمر تغيير'],['الاستشاريون','سماء (الوسطى)، البيئة (جدة)'],['دوري','الجداول الأساسية، ومراجعة أوامر التغيير، وجداول التنفيذ الفعلي، ومطالبات التمديد']],gallery:[
       ['S01_hall_exterior_a','صالة مكتملة، المنطقة الوسطى (مسح بالطائرة المسيّرة، يناير 2026)'],['S02_hall_exterior_b','واجهة صالة مكتملة'],['S03_hall_interior_spacetruss','داخل الصالة مع سقف إطاري فراغي'],['S04_hall_interior_court','أعمال أرضية الملعب قيد التنفيذ'],
       ['S05_3d_model_mph600','نموذج ثلاثي الأبعاد، صالة MPH600'],['S06_3d_model_mph400','نموذج ثلاثي الأبعاد، صالة MPH400'],['S07_3d_model_mph300','نموذج ثلاثي الأبعاد، صالة MPH300'],['S08_p6_summary_31_halls_revised','ملخص P6: 31 صالة بالوسطى بعد أمر التغيير']]},
-    {name:'القطار السريع',kind:'بنية تحتية للسكك الحديدية · أعمال الجسور العلوية',loc:'مصر · إديكس',c:'#F43F5E',budget:null,cur:'',acts:3000,approx:true,dl:[['الفترة','نوفمبر 2024 – أبريل 2025'],['الاستشاري','سيسترا'],['دوري','مهندس تخطيط أول، جدول P6 والتقارير']],galLabel:'صور من الموقع',gallery:[
+    {name:'القطار السريع',kind:'بنية تحتية للسكك الحديدية · أعمال الجسور العلوية',loc:'مصر · إديكس',c:'#EF6A5B',budget:null,cur:'',acts:3000,approx:true,dl:[['الفترة','نوفمبر 2024 – أبريل 2025'],['الاستشاري','سيسترا'],['دوري','مهندس تخطيط أول، جدول P6 والتقارير']],galLabel:'صور من الموقع',gallery:[
       ['R01_hsr_pier_line','صف الركائز على امتداد مسار الجسر'],['R02_hsr_girder_erection','تركيب الكمرات سابقة الصب بالرافعات الزاحفة'],['R03_hsr_completed_spans','بحور مكتملة من الجسر'],['R04_hsr_aerial_viaduct','منظر جوي للجسر المكتمل'],
       ['R05_hsr_span_erection','تركيب البحور بين الركائز'],['R06_hsr_deck_parapet','أعمال سطح الجسر مع تسليح الحواجز']]},
-    {name:'فلل وعمارات سواري',kind:'سكني · 10 عمارات و156 فيلا',loc:'الإسكندرية الجديدة، مصر · مجموعة طلعت مصطفى',c:'#8B5CF6',budget:null,cur:'',acts:null,actsLabel:'جزء من 50,000',dl:[['الفترة','أغسطس 2021 – أكتوبر 2024، بالتوازي مع مزارين'],['مقاول الفلل','شركة الإسكندرية للإنشاءات (ACC)'],['البرنامج','50,000 نشاط على P6، وقوة عاملة من 5,000 عامل، و5 مقاولين EPC (مشترك مع مزارين)'],['دوري','مهندس تخطيط أول: إجراءات الضبط، والجداول الأساسية، ومذكرة أساس الجدول (SBM)، وخطط القوى العاملة ومنحنيات S']],galLabel:'صور وتصاميم',gallery:[
+    {name:'فلل وعمارات سواري',kind:'سكني · 10 عمارات و156 فيلا',loc:'الإسكندرية الجديدة، مصر · مجموعة طلعت مصطفى',c:'#8472B8',budget:null,cur:'',acts:null,actsLabel:'جزء من 50,000',dl:[['الفترة','أغسطس 2021 – أكتوبر 2024، بالتوازي مع مزارين'],['مقاول الفلل','شركة الإسكندرية للإنشاءات (ACC)'],['البرنامج','50,000 نشاط على P6، وقوة عاملة من 5,000 عامل، و5 مقاولين EPC (مشترك مع مزارين)'],['دوري','مهندس تخطيط أول: إجراءات الضبط، والجداول الأساسية، ومذكرة أساس الجدول (SBM)، وخطط القوى العاملة ومنحنيات S']],galLabel:'صور وتصاميم',gallery:[
       ['SW01_sawary_villas_aerial','منطقة الفلل، منظر جوي'],['SW02_sawary_villa_exterior','واجهة فيلا'],['SW03_sawary_villas_street','شارع في منطقة الفلل'],['SW04_sawary_building_render','عمارة سكنية (تصميم المطوّر)'],
       ['SW05_sawary_masterplan_render','المخطط العام للفلل (تصميم المطوّر)'],['SW06_sawary_tower_render','برج سكني (تصميم المطوّر)'],['SW07_sawary_night_render','منطقة العمارات ليلاً (تصميم المطوّر)'],['SW08_sawary_courtyard_render','فناء العمارات (تصميم المطوّر)']]},
   ];
@@ -1346,13 +1486,13 @@ document.querySelectorAll('[data-lang-switch]').forEach(a => a.addEventListener(
   const byId = Object.fromEntries(D.nodes.map(n => [n.id, n]));
   const BW = 136, BH = 58, MS = 30;
   const defs = el('defs');
-  [['cpA', '#F43F5E'], ['cpG', '#4D6390'], ['cpS', '#7F95BD']].forEach(([id, c]) => {
+  [['cpA', '#EF6A5B'], ['cpG', '#5C8A80'], ['cpS', '#8DB3AA']].forEach(([id, c]) => {
     const m = el('marker', {id, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse'}, defs);
     el('path', {d: 'M0,0 L10,5 L0,10 z', fill: c}, m); });
   // data date line
   const ddx = X(D.dd.x);
-  el('line', {x1: ddx, y1: 18, x2: ddx, y2: 312, stroke: '#F59E0B', 'stroke-width': 1.5, 'stroke-dasharray': '5 5', opacity: .75});
-  el('text', {x: ddx, y: 14, 'text-anchor': 'middle', fill: '#FBBF24', 'font-size': 11.5, 'font-weight': 700}).textContent = D.dd.label;
+  el('line', {x1: ddx, y1: 18, x2: ddx, y2: 312, stroke: '#F2B33D', 'stroke-width': 1.5, 'stroke-dasharray': '5 5', opacity: .75});
+  el('text', {x: ddx, y: 14, 'text-anchor': 'middle', fill: '#F2B33D', 'font-size': 11.5, 'font-weight': 700}).textContent = D.dd.label;
   // edges
   const edgeG = el('g'), nodeG = el('g');
   const box = n => ({l: X(n.x) - (n.k === 'ms' ? MS : BW / 2), r: X(n.x) + (n.k === 'ms' ? MS : BW / 2), t: n.y - (n.k === 'ms' ? MS : BH / 2), b: n.y + (n.k === 'ms' ? MS : BH / 2), cx: X(n.x), cy: n.y});
@@ -1361,12 +1501,12 @@ document.querySelectorAll('[data-lang-switch]').forEach(a => a.addEventListener(
     const a = box(byId[D.crit[i - 1]]), b = box(byId[D.crit[i]]);
     const x1 = RTL ? a.l : a.r, x2 = RTL ? b.r + 2 : b.l - 2;
     const len = Math.abs(x2 - x1);
-    critEdges.push(el('line', {class: 'cp-edge', x1, y1: a.cy, x2, y2: b.cy, stroke: '#2C3F68', 'stroke-width': 2, 'marker-end': 'url(#cpG)', 'stroke-dasharray': len, 'stroke-dashoffset': 0}, edgeG));
+    critEdges.push(el('line', {class: 'cp-edge', x1, y1: a.cy, x2, y2: b.cy, stroke: '#3B6A60', 'stroke-width': 2, 'marker-end': 'url(#cpG)', 'stroke-dasharray': len, 'stroke-dashoffset': 0}, edgeG));
   }
   const supEdges = D.links.map(([s, t]) => {
     const a = box(byId[s]), b = box(byId[t]), up = a.cy > b.cy;
     const x2 = b.cx + (a.cx < b.cx ? -24 : 24);
-    return el('line', {class: 'cp-edge', x1: a.cx, y1: up ? a.t : a.b, x2, y2: up ? b.b + 3 : b.t - 3, stroke: '#7F95BD', 'stroke-width': 1.6, 'stroke-dasharray': '5 5', 'marker-end': 'url(#cpS)', opacity: 0}, edgeG);
+    return el('line', {class: 'cp-edge', x1: a.cx, y1: up ? a.t : a.b, x2, y2: up ? b.b + 3 : b.t - 3, stroke: '#8DB3AA', 'stroke-width': 1.6, 'stroke-dasharray': '5 5', 'marker-end': 'url(#cpS)', opacity: 0}, edgeG);
   });
   // nodes
   const tip = document.getElementById('tip');
@@ -1378,14 +1518,14 @@ document.querySelectorAll('[data-lang-switch]').forEach(a => a.addEventListener(
     const b = box(n);
     let shape;
     if (n.k === 'ms') {
-      shape = el('polygon', {points: `${b.cx},${b.t} ${b.r},${b.cy} ${b.cx},${b.b} ${b.l},${b.cy}`, fill: 'rgba(245,158,11,.08)', stroke: '#F59E0B', 'stroke-width': 1.8, 'stroke-dasharray': '5 4'}, g);
-      el('text', {x: b.cx, y: b.b + 22, 'text-anchor': 'middle', fill: '#FDE68A', 'font-size': 13.5, 'font-weight': 800}, g).textContent = n.t;
-      el('text', {x: b.cx, y: b.b + 39, 'text-anchor': 'middle', fill: '#C9A85C', 'font-size': 11.5}, g).textContent = n.s;
+      shape = el('polygon', {points: `${b.cx},${b.t} ${b.r},${b.cy} ${b.cx},${b.b} ${b.l},${b.cy}`, fill: 'rgba(242,179,61,.1)', stroke: '#F2B33D', 'stroke-width': 1.8, 'stroke-dasharray': '5 4'}, g);
+      el('text', {x: b.cx, y: b.b + 22, 'text-anchor': 'middle', fill: '#F9DFA6', 'font-size': 13.5, 'font-weight': 800}, g).textContent = n.t;
+      el('text', {x: b.cx, y: b.b + 39, 'text-anchor': 'middle', fill: '#D8BC80', 'font-size': 11.5}, g).textContent = n.s;
     } else {
       const sup = n.k === 'sup';
-      shape = el('rect', {x: b.l, y: b.t, width: BW, height: BH, rx: 10, fill: sup ? 'rgba(255,255,255,.02)' : 'rgba(255,255,255,.04)', stroke: sup ? '#4D6390' : '#2C3F68', 'stroke-width': 1.4, 'stroke-dasharray': sup ? '5 4' : 'none'}, g);
-      el('text', {class: 't1', x: b.cx, y: b.cy - 4, 'text-anchor': 'middle', fill: sup ? '#C7D4EA' : '#DCE6F5', 'font-size': 13.5, 'font-weight': 800}, g).textContent = n.t;
-      el('text', {class: 't2', x: b.cx, y: b.cy + 14, 'text-anchor': 'middle', fill: '#8EA3C4', 'font-size': 11.5}, g).textContent = n.s;
+      shape = el('rect', {x: b.l, y: b.t, width: BW, height: BH, rx: 10, fill: sup ? 'rgba(255,255,255,.02)' : 'rgba(255,255,255,.04)', stroke: sup ? '#5C8A80' : '#3B6A60', 'stroke-width': 1.4, 'stroke-dasharray': sup ? '5 4' : 'none'}, g);
+      el('text', {class: 't1', x: b.cx, y: b.cy - 4, 'text-anchor': 'middle', fill: sup ? '#CFE0DB' : '#E4EFEC', 'font-size': 13.5, 'font-weight': 800}, g).textContent = n.t;
+      el('text', {class: 't2', x: b.cx, y: b.cy + 14, 'text-anchor': 'middle', fill: '#A3C2BA', 'font-size': 11.5}, g).textContent = n.s;
     }
     nodes[n.id] = {g, shape, n};
     g.addEventListener('mouseenter', e => showTip(n, e.clientX, e.clientY));
@@ -1395,10 +1535,10 @@ document.querySelectorAll('[data-lang-switch]').forEach(a => a.addEventListener(
     g.addEventListener('blur', () => tip.classList.remove('on'));
     g.addEventListener('click', () => track('path/' + n.id));
   });
-  const light = (id, on) => { const o = nodes[id]; if (!o || o.n.k === 'ms') { if (o) o.shape.setAttribute('fill', on ? 'rgba(245,158,11,.22)' : 'rgba(245,158,11,.08)'); return; }
-    o.shape.setAttribute('fill', on ? 'rgba(244,63,94,.18)' : 'rgba(255,255,255,.04)'); o.shape.setAttribute('stroke', on ? '#F43F5E' : '#2C3F68');
-    o.g.querySelector('.t1').setAttribute('fill', on ? '#fff' : '#DCE6F5'); o.g.querySelector('.t2').setAttribute('fill', on ? '#FBC6D0' : '#8EA3C4'); };
-  const litEdge = (e, on) => { e.setAttribute('stroke', on ? '#F43F5E' : '#2C3F68'); e.setAttribute('stroke-width', on ? 3 : 2); e.setAttribute('marker-end', on ? 'url(#cpA)' : 'url(#cpG)'); };
+  const light = (id, on) => { const o = nodes[id]; if (!o || o.n.k === 'ms') { if (o) o.shape.setAttribute('fill', on ? 'rgba(245,158,11,.22)' : 'rgba(242,179,61,.1)'); return; }
+    o.shape.setAttribute('fill', on ? 'rgba(239,106,91,.2)' : 'rgba(255,255,255,.04)'); o.shape.setAttribute('stroke', on ? '#EF6A5B' : '#3B6A60');
+    o.g.querySelector('.t1').setAttribute('fill', on ? '#fff' : '#E4EFEC'); o.g.querySelector('.t2').setAttribute('fill', on ? '#FBD3CD' : '#A3C2BA'); };
+  const litEdge = (e, on) => { e.setAttribute('stroke', on ? '#EF6A5B' : '#3B6A60'); e.setAttribute('stroke-width', on ? 3 : 2); e.setAttribute('marker-end', on ? 'url(#cpA)' : 'url(#cpG)'); };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let timers = [];
   const run = () => {
